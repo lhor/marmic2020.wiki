@@ -24,9 +24,9 @@ Inspection of sequencing files:<br>
 What is the difference between FASTA and FASTQ files? Which additional information do you get in a FASTQ file?<br>
 Start by looking at the start of each the FASTQ files. Do you remember the command for it? Since we have a zipped file use zcat and pipe the output to the command.<br>   
 ``$ cd ~/marmic_NGS2019/data/day_1/quality_trimming_checking/
-$ zcat fastq_files/20110414.R1.raw.fastq.gz | {command}``
-How would you count the sequences contained in the FASTQ file?
-$ zcat fastq_files/20110414.R1.raw.fastq.gz | {command}
+$ zcat fastq_files/20110414.R1.raw.fastq.gz | {command}``<br>
+How would you count the sequences contained in the FASTQ file?<br>
+``$ zcat fastq_files/20110414.R1.raw.fastq.gz | {command}``
 
 Quality checking
 Before you start working with the raw sequencing Illumina reads you should examine their quality. We will do this by using the program fastQC.
