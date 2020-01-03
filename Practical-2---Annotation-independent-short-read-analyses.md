@@ -13,9 +13,9 @@ Activate conda and make sure Nonpareil can be executed and investigate the avail
 ```
 $ nonpareil -s sample-name.fa -T kmer -f fasta -b sample-name -t 10
 ```
-* Note: Nonpareil can be run using sequences in either FastA or FastQ formats (using the -f option). It can also be run using an aligment or kmer approach. The latter method is faster compared to the former. The kmer approach also includes a error correction for fastQ sequences.<br>
+* Note: Nonpareil can be run using sequences in either FastA or FastQ formats (using the -f option). It can also be run using an alignment or kmer approach. The latter method is faster compared to the former. The kmer approach also includes an error correction for fastQ sequences.<br>
 
-Each sample should take ~4-5 minutes to run using the configuration above. Each sample will generate four files: .npo, .npa, .npc, and .npl. What's the differnece among them? Once the runs are done, prepare a metadata file for each sample so we can import to R and determine the average coverage values for each sample.
+Each sample should take ~4-5 minutes to run using the configuration above. Each sample will generate four files: .npo, .npa, .npc, and .npl. What's the difference among them? Once the runs are done, prepare a metadata file for each sample so we can import to R and determine the average coverage values for each sample.
 
 If you successfully installed Nonpareil, once you open R, load the library:
 ```
@@ -75,7 +75,7 @@ Complete the following table using the sample name, average coverage (C), LR, LR
 
 ## MASH comparison of metagenomes from Helgoland (2011)
 
-MASH compares sequence similarity between metagenomes/genomes/transcriptomes etc. The output is ‘Mash distance’ between two sequence sets. A higher value indicates that two sets of sequences are less similar to one another. Here we’ll compare six metagenomic datasets from samples collected at different times in 2011 at Helgoland, sequenced with Illumina. The date format is YYYYMMDD. The mash help menus aren’t all that intuitive so I’ve given you just a set of commands to use, but feel free to look at the help menus if you’re interested.
+MASH compares sequence similarity between metagenomes/genomes/transcriptomes etc. The output is ‘Mash distance’ between two sequence sets. A higher value indicates that two sets of sequences are less similar to one another. Here we’ll compare six metagenomic datasets from samples collected at different times in 2011 at Helgoland, sequenced with Illumina. The date format is YYYYMMDD. The mash help menus aren’t all that intuitive so I’ve given you just a set of commands to use but feel free to look at the help menus if you’re interested.
 Commands:<br>
 
 ```
@@ -95,7 +95,7 @@ $ awk '{ print $1, $2, 1-$3 }' mash_output.txt |sort -k3
 * Pro level: Plot the distances among samples using a NMDS approach (tip: create a distance matrix and use libraries such as vegan and ecodist to produce the NDMS plot)
 
 ## Extracting and annotating 16S rRNA gene sequences from shotgun metagenomes.
-We are going to extract 16S rRNA gene fragment from Illumina short-read metagenomic datasets obtained from Helgoland during 2011.
+We are going to extract 16S rRNA gene fragments from Illumina short-read metagenomic datasets obtained from Helgoland during 2011.
 
 ### I. Needed software.
 - SortMeRNA v2.0
