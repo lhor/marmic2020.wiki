@@ -1,4 +1,4 @@
-# Practical session 3: Assembly
+# Assembly
 
 For the assembly of the metagenomic samples we are going to use megahit. Be sure to also check out other assemblers such as IDBA-ud and learn more about from class' notes.
 
@@ -35,7 +35,7 @@ Have a look at the stats, what are the N50 and L50 values? How many contigs do y
 | ACF  |   |   |   |   |   |
 | BDE  |   |   |   |   |   |
 
-## Mapping and binning
+# Mapping and binning
  
 We’ll be using MaxBin to do the binning. MaxBin runs in a single command that includes the mapping step (using bowtie2), and the prediction of marker genes for estimation of completeness (using FragGeneScan).<br>
 
