@@ -25,11 +25,13 @@ $ conda activate anvio5
 ```
 Anvio tutorial: In the day_2 folder on ~/marmic_NGS2019/data you’ll see a directory called anvio_example. Everything you need in order to do an analysis with anvio is in there. The mapping has already been done so don’t worry about that. <br>
 
-Step 1: generate contigs database with anvi-gen-contigs-database
-Step 2: look for single copy genes with anvi-run-hmms
-Step 3: profile your bam files using anvi-profile
-Step 4: merge your profiles with anvi-merge
-Step 5: visualise your assembly with anvi-interactive. You have the maxbin results in the collections.tsv file, and you can visualise this as an extra layer on your anvi-interactive visualisation. To do this you need to open chrome, then go to the web address for your linux-desktop: (change X to your own linux desktop machine)
+Step 1: generate contigs database with anvi-gen-contigs-database <br>
+Step 2: look for single copy genes with anvi-run-hmms <br>
+Step 3: profile your bam files using anvi-profile <br>
+Step 4: merge your profiles with anvi-merge <br>
+Step 5: visualise your assembly with anvi-interactive. You have the maxbin results in the collections.tsv file, and you can visualise this as an extra layer on your anvi-interactive visualisation. To do this you need to open chrome, then go to the web address for your linux-desktop: (change X to your own linux desktop machine)<br>
+```
 http://linux-desktop-X.mpi-bremen.de:8080
+```
 For more info on the anvio metagenomic workflow, see: http://merenlab.org/2016/06/22/anvio-tutorial-v2/ 
-Step 6: use anvi-summarize to summarise your bin collection - now you have all the informations you need about your bins :)
+Step 6: use anvi-summarize to summarise your bin collection - now you have all the information you need about your bins :)
