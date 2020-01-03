@@ -20,19 +20,21 @@ Now we can run IDBA_UD as follows:
 ```
 $ megahit -1 sample.1.fa -2 sample.2.fa -o $sample -t 12 --min-contig-len 500
 ```
-The assembly of independent samples should take ~ 1hr. Once you have an assembly, you can use the stats.sh program from bbmap (/bioinf/software/bbmap) on the contigs file to get some basic information about it. 
+The assembly of independent samples should take ~ 1hr. Once you have an assembly, you can use the stats.sh program from bbmap (/bioinf/software/bbmap) on the contigs file to get some basic information about it. We are also going to test co-assemblies. How would you do the co-assembly of metagenomic samples?<br>
+
+Now you have explored the statistics for each assembly, let's fill in the following table:
 
 | sample  | # of contigs  | N50 bp  | L50  | Assembly length bp  |  Longest contig bp |
 |---|---|---|---|---|---|
-|   |   |   |   |   |   |
-|   |   |   |   |   |   |
-|   |   |   |   |   |   |
-|   |   |   |   |   |   |
-|   |   |   |   |   |   |
-|   |   |   |   |   |   |
-|   |   |   |   |   |   |
-|   |   |   |   |   |   |
+| A  |   |   |   |   |   |
+| B  |   |   |   |   |   |
+| C  |   |   |   |   |   |
+| D  |   |   |   |   |   |
+| E  |   |   |   |   |   |
+| F  |   |   |   |   |   |
+| ACF  |   |   |   |   |   |
+| BDE  |   |   |   |   |   |
 
 
-We are also going to test co-assemblies. How would you do the co-assembly of metagenomic samples?<br>
+
 
