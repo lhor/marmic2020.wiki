@@ -20,3 +20,5 @@ Now we can run IDBA_UD as follows:
 ```
 $ megahit -1 sample.1.fa -2 sample.2.fa -o $sample -t 12 --min-contig-len 500
 ```
+The assembly of independent samples should take ~ 1hr. We are also going to test co-assemblies. How would you do the co-assembly of metagenomic samples?<br>
+
