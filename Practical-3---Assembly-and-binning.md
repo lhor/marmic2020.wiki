@@ -22,7 +22,7 @@ $ megahit -1 sample.1.fa -2 sample.2.fa -o $sample -t 12 --min-contig-len 500
 ```
 The assembly of independent samples should take ~ 1hr. Once you have an assembly, you can use the stats.sh program from bbmap (/bioinf/software/bbmap) on the contigs file to get some basic information about it. We are also going to test co-assemblies. How would you do the co-assembly of metagenomic samples?<br>
 
-Now you have explored the statistics for each assembly, let's fill in the following table:
+Have a look at the stats, what are the N50 and L50 values? How many contigs do you have? What’s the total length of the assembly? Put your results in the table below and we can compare.
 
 | sample  | # of contigs  | N50 bp  | L50  | Assembly length bp  |  Longest contig bp |
 |---|---|---|---|---|---|
@@ -35,6 +35,23 @@ Now you have explored the statistics for each assembly, let's fill in the follow
 | ACF  |   |   |   |   |   |
 | BDE  |   |   |   |   |   |
 
+## Mapping and binning
+ 
+We’ll be using MaxBin to do the binning. MaxBin runs in a single command that includes the mapping step (using bowtie2), and the prediction of marker genes for estimation of completeness (using FragGeneScan).<br>
+
+First we need to set the dependencies for MaxBin - bowtie, fraggenescan, hmmer, and idba:
+
+```
+$ export PATH=/bioinf/software/fraggenescan/fraggenescan-1.19:/bioinf/software/bowtie2/bowtie2-2.2.4:/bioinf/software/idba/idba-1.1.1/bin:/bioinf/software/hmmer/hmmer-3.1b2/bin:$PATH
+```
+Next you can run MaxBin. Use 
+
+```
+$ ~/marmic_NGS2019/software/MaxBin-2.2.4/run_MaxBin.pl
+```
+... and the reads we used for the assembly. Don’t use more than 4 threads.<br>
+
+What did we get as an output from MaxBin? Try to run stats.sh on your bins like we did before for the assembly and see what you think of the output. Think about what we know and what we don’t know about these bins; we’ll talk more tomorrow about how we can check that we’ve recovered the genomes that were in the original dataset and how we can further investigate them.
 
 
 
