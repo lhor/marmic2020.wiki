@@ -47,7 +47,8 @@ $ export PATH=/bioinf/software/fraggenescan/fraggenescan-1.19:/bioinf/software/b
 Next you can run MaxBin. Use 
 
 ```
-$ ~/marmic_NGS2019/software/MaxBin-2.2.4/run_MaxBin.pl
+$ ~/marmic_NGS2019/software/MaxBin-2.2.4/run_MaxBin.pl -min_contig_length 1500 -thread 10
+
 ```
 ... and the reads we used for the assembly. Don’t use more than 4 threads.<br>
 
