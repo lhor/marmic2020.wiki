@@ -1,4 +1,115 @@
-# Practical 1 - Intro to Unix
+# Practical 1
 
-## 1 - Some computer basics
+## 1 - Intro to Unix
+### Some computer basics
+Before you start working on a new computer it is important that you make yourself familiar with the capacities of the computer. Two important aspects in this respect are the number of CPUs and the amount of RAM available.
+CPU
+A central processing unit (CPU) is the electronic circuitry within a computer that carries out the instructions of a computer program by performing the basic arithmetic, logical, control and input/output (I/O) operations specified by the instructions. Some compute tasks can be parallelized among multiple CPUs. Parallel computing is a type of computation in which many calculations or the execution of processes are carried out simultaneously.
+Let’s have a look how many CPUs there are on the linux-desktops:<br>
+
+```
+$ lscpu
+```
+
+And how do you know how many of these CPUs are still free for you to use to run your program?<br>
+
+```
+$ top
+```
+
+First you will see who is running what on the machine. You can get an idea if someone is running parallel processes (if there are many entries of the same command or if the CPUs of a single line are say 1000% (100% CPU usage * 10 cores). It's always important to look at this before you start a job. Other people running programs will be affected by what you do. Play nice and practice good etiquette. You will quickly lose friends if you don't.
+Also, look at the load averages (and this post) to better understand machine CPU load. These are important. The linux-desktop machines have 40 CPUs/threads each. If all threads are running full speed, we expect load averages of 40. So a fully loaded single CPU = 1 (40 threads*1=40). This is like a crowded highway, but traffic is at least moving. If a CPU load exceeds 1 (or on the linux-desktop exceeds 40) there is traffic jam and everyone's job slows down. These types of conflicts are resolved by the operating system (OS). Traffic slows down but the machine will not crash. RAM conflicts are different (see below).<br>
+
+### RAM <br>
+
+Random-access memory (RAM) is a form of computer data storage which stores frequently used program instructions to increase the general speed of a system. A RAM device allows data items to be read or written in almost the same amount of time irrespective of the physical location of data inside the memory. In contrast, with other direct-access data storage media such as hard disks, CD-RWs, DVD-RWs, the time required to read and write data varies significantly depending on their physical locations on the recording medium, due to mechanical limitations such as media rotation speeds and arm movement.
+First check to see how much memory there is on your linux-desktop:<br>
+```
+$ cat /proc/meminfo 
+```
+
+And to check how much memory is currently available:<br>
+
+```
+$ free -g
+```
+
+Total	used	free	shared	   buff/cache	available<br>
+```
+Mem:    125    18    23    0    84    105
+Swap:    0    0    0
+```
+
+The most important number for you is the “available” memory. Make sure to only start a process if there is enough memory available. In case you are not familiar with your program observe the memory on the machine while running the program and cancel it in case it uses too much memory.  If there is too much memory used by all running processes the computer stores and retrieves data from secondary storage (disk) for use in main memory (RAM). If this is happening it will be indicated by increasing Swap numbers. This will slow down your computer and might eventually crash it.<br>
+
+
 ## 2 - Quality Score and trimming
+
+### 2.1 Inspection of sequencing files
+
+For this section, we are going to use the 16S rRNA sequences for the samples you collected during your field work. What is the difference between FASTA and FASTQ files? Which additional information do you get in a FASTQ file?
+
+Start by looking at the start of each the FASTQ files. Do you remember the command for it? Since we have a zipped file use zcat and pipe the output to the command.
+
+```
+$ cd ~/marmic_NGS2019/data/day_1/quality_trimming_checking/
+$ zcat fastq_files/20110414.R1.raw.fastq.gz | {command}
+```
+
+How would you count the sequences contained in the FASTQ file?
+
+```
+$ zcat fastq_files/20110414.R1.raw.fastq.gz | {command}
+```
+
+### 2.2 Quality checking<br>
+
+Before you start working with the raw sequencing Illumina reads you should examine their quality. We will do this by using the program fastQC.
+
+```
+$ cd ~/marmNGS2018/data/day_1/quality_trimming_checking/
+```
+
+fastQC is installed in the /bioinf/software/ folder. Start by having a look at the help menu:
+``$ /bioinf/software/fastqc/fastqc-0.11.4/fastqc -h``
+
+Run fastQC on raw Illumina files using regular expression to capture all fasta files and create an output directory:<br>
+
+```
+$ mkdir fastQC
+$ /bioinf/software/fastqc/fastqc-0.11.4/fastqc fastq_files/*.fastq.gz -o fastQC
+```
+
+Examine the output by opening up the html file that is generated:
+
+```
+$ firefox fastQC/*html
+```
+
+What do you observe? How does the quality look at the end of the reads?
+
+## 3. Quality trimming
+<p>Based on the fastQC output the Illumina reads have quite good overall quality, which slightly decreases at the end of the reads (position 150/151). Could you think of a reason for this? (Loss of base call accuracy with increasing sequencing cycles).<p>
+
+For removing low quality regions of the reads and potential adapter contaminations we will use the BBtool program bbduk.sh, which is great because it does both at the same time!
+Examine the help menu:
+
+```
+$ /bioinf/software/bbmap/bbmap-35.14/bbduk.sh -h
+```
+
+Run bbduk.sh on your files: The ref flag refers to a directory that is a part of the bbtool software download that contains Illumina adapter sequences. TruSeq adapters comprise the most common type of Illumina adapter used in sequencing but you should know this for sure. See this SeqAnswers post about recommendations for quality filtering PE Illumina reads with bbduk.sh.
+qtrim=rl (trim from right and left)
+trimq=20 (minimum quality score of 20)
+minlength=100 (minimum length after trimming for a read to be retained)
+
+
+```
+$ /bioinf/software/bbmap/bbmap-35.14/bbduk.sh in1=fastq_files/20110414.R1.raw.fastq.gz in2=fastq_files/20110414.R2.raw.fastq.gz out1=fastq_files/20110414.R1.clean.fastq.gz out2=fastq_files/20110414.R2.clean.fastq.gz ref=/bioinf/software/bbmap/bbmap-35.14/resources/truseq.fa.gz ktrim=r k=28 mink=12 hdist=1 tbo=t tpe=t qtrim=rl trimq=20 minlength=100
+```
+
+Now re-run fastqc on the quality-filtered reads and have a look at the differences.
+
+```
+$ /bioinf/software/fastqc/fastqc-0.11.4/fastqc fastq_files/*.clean.fastq.gz -o fastQC/
+```
