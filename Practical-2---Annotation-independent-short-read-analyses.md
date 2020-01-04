@@ -104,7 +104,7 @@ We are going to extract 16S rRNA gene fragments from Illumina short-read metagen
 
 All the software that we are going to be using today is already compiled. We are going to compare the samples "B" and "F".
 
-### Extracting rRNA fragments from short-read metagenomes.
+### II. Extracting rRNA fragments from short-read metagenomes.
 
 For this section we will use SortMeRNA. This software is an effective strategy for extracting metagenomic 16S rRNA gene fragments. It can be also used to extract 23S, 5S, 18S, etc fragments. 
 What other strategies would you use for extracting 16S rRNA gene fragments from metagenomes?
@@ -117,16 +117,16 @@ Each run should take a couple of minutes.
 
 The detected 16S rRNA gene fragments are saved in the .16SrRNA.fa files derived from each metagenomic dataset. How many sequences did you identify as 16S rRNA? Why are these numbers different? and if it was different from what you originally thought… how could you explain it?
 
-### Annotating short 16S rRNA gene fragments using RDP classifier
+### III. Annotating short 16S rRNA gene fragments using RDP classifier
 
 The RDP classifier is a quick and efficient tool to classify 16S rRNA gene sequences but also fragments. The following command will classify the 16S rRNA gene fragments using RDP’s taxonomy for each metagenome:
 ```
-$ java -Xmx1g -jar ~/marmic_NGS2019/software/rdp_classifier_2.12/dist/classifier.jar classify -b COGITO_mtgs_1205.16SrRNA.bootstrap -h COGITO_mtgs_1205.16SrRNA.tsv -o COGITO_mtgs_1205.16SrRNA.tsv COGITO_mtgs_1205.16SrRNA.fa
+$ java -Xmx1g -jar Software/rdp_classifier_2.12/dist/classifier.jar classify -b F.16SrRNA.bootstrap -h F.16SrRNA.tsv -o F.16SrRNA.tsv F.16SrRNA.fa
 ```
 
 Explore the generated outputs. The .tsv files have a summarized taxonomical annotation for each read. Do you see differences between the two metagenomic datasets? These can be confusing to look at. We can better summarize this information using Krona charts. <br>
 
-### Explore and analyze the annotation of the 16S rRNA gene fragments
+### IV. Explore and analyze the annotation of the 16S rRNA gene fragments
 An easier approach to visualize the taxonomical annotations is to generate Krona charts that can be opened using any web browser. To generate these charts, use the following command:
 ```
 $ ~/marmic_NGS2019/software/KronaTools-2.7/bin/./ImportRDP.pl -o COGITO_mtgs_1206.tax.html -m 50 -c COGITO_mtgs_1206.16SrRNA.tsv
