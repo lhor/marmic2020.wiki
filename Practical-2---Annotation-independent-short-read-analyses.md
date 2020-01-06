@@ -1,6 +1,6 @@
 ## Nonpareil
 
-If Nonpareil is not already available, install it using conda:
+If [Nonpareil](https://github.com/lmrodriguezr/nonpareil) is not already available, install it using conda:
 
 ```
 $ conda config --add channels defaults
