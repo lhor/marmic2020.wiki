@@ -3,6 +3,19 @@
 One way of checking the quality of your bins is to look at the presence/absence/duplication of single-copy marker genes in the respective bins. There are several sets of single-copy marker genes used by different programs. Today we will show you an example using the program checkM. A nice feature of checkM is that in addition to the estimation of completeness and contamination it will place your bins in a reference phylogenomic tree. From that, you will directly get information about the approximate taxonomic classification of your bins.Unfortunately, checkM is not easy to install. So we executed it in advance for you. We first ran checkM using the original MaxBin output:<br>
 
 ```
+$ wget https://data.ace.uq.edu.au/public/CheckM_databases/checkm_data_2015_01_16.tar.gz
+
+$ tar xzvf checkm_data_2015_01_16.tar.gz
+```
+
+www
+
+```
+$ checkm data setRoot .
+```
+
+
+```
 $ checkm lineage_wf -f checkM_MaxBin_output/checkm_MaxBin.txt --tab_table -x fasta -t 16 --pplacer_threads 16 checkM_MaxBin/ checkM_MaxBin_output/
 ```
 See a part of the output file (~/marmic_NGS2019/data/day_3/checkM_MaxBin_output/checkM_MaxBin.txt) below:
