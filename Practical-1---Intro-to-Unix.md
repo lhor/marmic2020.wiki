@@ -47,9 +47,8 @@ And to check how much memory is currently available:
 ```
 $ free -g
 ```
-
-Total	used	free	shared	   buff/cache	available
 ```
+Total	used	free	shared	   buff/cache	available
 Mem:    125    18    23    0    84    105
 Swap:    0    0    0
 ```
