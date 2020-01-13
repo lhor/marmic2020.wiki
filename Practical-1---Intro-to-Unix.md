@@ -1,6 +1,18 @@
 # Practical 1
+## 1 - Data download
 
-## 1 - Intro to Unix
+Course data can be downloaded from /bioinf/transfer/marmic_NGS2020/. First change to your /bioinf/home/ directory. Before you download the data make sure you have enough storage in your home directory using the df command (~ XGB are needed). Then copy and paste the following rsync command. rsync efficiently transfers and synchronizes files across computer systems. Make sure you include the dot “.” at the end of the rsync command - this specifies the target location as the current directory (i.e. your home directory).
+Commands:
+
+```
+$ cd /bioinf/home/<your username>
+$ df -h /bioinf/home/<your username>
+$ rsync -rv --bwlimit=10000 /bioinf/transfer/marmic_NGS2020 . 
+```
+Course lectures can be downloaded from owncloud:
+https://owncloud.mpi-bremen.de/
+
+## 2 - Intro to Unix
 ### Some computer basics
 Before you start working on a new computer it is important that you make yourself familiar with the capacities of the computer. Two important aspects in this respect are the number of CPUs and the amount of RAM available.
 CPU
@@ -43,9 +55,9 @@ Swap:    0    0    0
 The most important number for you is the “available” memory. Make sure to only start a process if there is enough memory available. In case you are not familiar with your program observe the memory on the machine while running the program and cancel it in case it uses too much memory.  If there is too much memory used by all running processes the computer stores and retrieves data from secondary storage (disk) for use in main memory (RAM). If this is happening it will be indicated by increasing Swap numbers. This will slow down your computer and might eventually crash it.<br>
 
 
-## 2 - Quality Score and trimming
+## 3 - Quality Score and trimming
 
-### 2.1 Inspection of sequencing files
+### 3.1 Inspection of sequencing files
 
 For this section, we are going to use the 16S rRNA sequences for the samples you collected during your field work. What is the difference between FASTA and FASTQ files? Which additional information do you get in a FASTQ file?
 
@@ -62,7 +74,7 @@ How would you count the sequences contained in the FASTQ file?
 $ zcat fastq_files/20110414.R1.raw.fastq.gz | {command}
 ```
 
-### 2.2 Quality checking<br>
+### 3.2 Quality checking<br>
 
 Before you start working with the raw sequencing Illumina reads you should examine their quality. We will do this by using the program fastQC.
 
@@ -88,7 +100,7 @@ $ firefox fastQC/*html
 
 What do you observe? How does the quality look at the end of the reads?
 
-## 3. Quality trimming
+## 4. Quality trimming
 <p>Based on the fastQC output the Illumina reads have quite good overall quality, which slightly decreases at the end of the reads (position 150/151). Could you think of a reason for this? (Loss of base call accuracy with increasing sequencing cycles).<p>
 
 For removing low quality regions of the reads and potential adapter contaminations we will use the BBtool program bbduk.sh, which is great because it does both at the same time!
