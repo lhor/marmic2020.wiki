@@ -1,4 +1,4 @@
-## 1 - Data download
+## 1.1 - Data download
 
 Course data can be downloaded from /bioinf/transfer/marmic_NGS2020/. In house, everyone has two home directories where you can store and work on your data. One is /home/your_username, the other is /bioinf/home/your_username. In the /home directory you have 20 GB of fast SSD storage, and in /bioinf/home you have 250 GB of slower hard disk storage. For this practical, the data is sufficiently large that we need to be working in the /bioinf/home directory.
 
@@ -14,7 +14,7 @@ $ rsync -rv --bwlimit=10000 /bioinf/transfer/marmic_NGS2020 .
 Course lectures can be downloaded from owncloud:
 https://owncloud.mpi-bremen.de/
 
-## 2 - Intro to Unix
+## 1.2 - Intro to Unix
 ### Some computer basics
 Before you start working on a new computer it is important that you make yourself familiar with the capacities of the machine. Two important aspects in this respect are the number of CPUs and the amount of RAM available.
 CPU
