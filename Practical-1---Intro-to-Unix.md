@@ -48,9 +48,9 @@ And to check how much memory is currently available:
 $ free -g
 ```
 ```
-Total	used	free	shared	   buff/cache	available
-Mem:    125    18    23    0    84    105
-Swap:    0    0    0
+       Total	used	free	shared    buff/cache	available
+Mem:    125      18      23        0          84           105
+Swap:    0        0      0
 ```
 
 The most important number for you is the “available” memory. Make sure to only start a process if there is enough memory available. In case you are not familiar with your program observe the memory on the machine while running the program and cancel it in case it uses too much memory.  If there is too much memory used by all running processes the computer stores and retrieves data from secondary storage (disk) for use in main memory (RAM). If this is happening it will be indicated by increasing Swap numbers. This will slow down your computer and might eventually crash it.
