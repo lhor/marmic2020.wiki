@@ -6,6 +6,7 @@ To get the data for the course, first change to your /bioinf/home/ directory. Be
 Commands:
 
 ```
+# don't forget to change your_username to your actual username
 $ cd /bioinf/home/your_username
 $ df -h /bioinf/home/your_username
 $ rsync -rv --bwlimit=10000 /bioinf/transfer/marmic_NGS2020 . 
