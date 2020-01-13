@@ -15,7 +15,7 @@ https://owncloud.mpi-bremen.de/
 
 ## 2 - Intro to Unix
 ### Some computer basics
-Before you start working on a new computer it is important that you make yourself familiar with the capacities of the computer. Two important aspects in this respect are the number of CPUs and the amount of RAM available.
+Before you start working on a new computer it is important that you make yourself familiar with the capacities of the machine. Two important aspects in this respect are the number of CPUs and the amount of RAM available.
 CPU
 A central processing unit (CPU) is the electronic circuitry within a computer that carries out the instructions of a computer program by performing the basic arithmetic, logical, control and input/output (I/O) operations specified by the instructions. Some compute tasks can be parallelized among multiple CPUs. Parallel computing is a type of computation in which many calculations or the execution of processes are carried out simultaneously.
 Let’s have a look how many CPUs there are on the linux-desktops:
@@ -30,12 +30,13 @@ And how do you know how many of these CPUs are still free for you to use to run 
 $ top
 ```
 
-First you will see who is running what on the machine. You can get an idea if someone is running parallel processes (if there are many entries of the same command or if the CPUs of a single line are say 1000% (100% CPU usage * 10 cores). It's always important to look at this before you start a job. Other people running programs will be affected by what you do. Play nice and practice good etiquette. You will quickly lose friends if you don't.
-Also, look at the load averages (and this post) to better understand machine CPU load. These are important. The linux-desktop machines have 40 CPUs/threads each. If all threads are running full speed, we expect load averages of 40. So a fully loaded single CPU = 1 (40 threads*1=40). This is like a crowded highway, but traffic is at least moving. If a CPU load exceeds 1 (or on the linux-desktop exceeds 40) there is traffic jam and everyone's job slows down. These types of conflicts are resolved by the operating system (OS). Traffic slows down but the machine will not crash. RAM conflicts are different (see below).
+First you will see who is running what on the machine. You can get an idea if someone is running parallel processes (if there are many entries of the same command or if the CPUs of a single line are greater than 100% (100% indicates a single CPU is in use). It's always important to look at this before you start a job. Other people running programs will be affected by what you do, and vice versa. 
+
+Also, look at the load averages to better understand CPU load. These are important. The linux-desktop machines have 40 CPUs/threads each. If all threads are running full speed, we expect load averages of 40. So a fully loaded single CPU = 1; 40 fully loaded CPUs = 40. This is like a crowded highway, but traffic is at least moving. If load average exceeds the full capacity (i.e. on the linux desktop the load average is greater than 40) there is a traffic jam and everyone's jobs slow down. These types of conflicts are resolved by the operating system (OS). Traffic slows down but the machine will not crash.
 
 ### RAM 
 
-Random-access memory (RAM) is a form of computer data storage which stores frequently used program instructions to increase the general speed of a system. A RAM device allows data items to be read or written in almost the same amount of time irrespective of the physical location of data inside the memory. In contrast, with other direct-access data storage media such as hard disks, CD-RWs, DVD-RWs, the time required to read and write data varies significantly depending on their physical locations on the recording medium, due to mechanical limitations such as media rotation speeds and arm movement.
+Random-access memory (RAM) is a form of computer data storage which stores frequently used program instructions to increase the general speed of a system. A RAM device allows data items to be read or written in almost the same amount of time irrespective of the physical location of data inside the memory. In contrast, on other direct-access data storage media such as hard disks, CD-RWs, DVD-RWs, the time required to read and write data varies significantly depending on their physical locations on the recording medium, due to mechanical limitations such as media rotation speeds and arm movement.
 First check to see how much memory there is on your linux-desktop:
 ```
 $ cat /proc/meminfo 
