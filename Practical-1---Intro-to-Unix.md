@@ -54,76 +54,11 @@ Mem:    125      18      23        0          84           105
 Swap:    0        0      0
 ```
 
-The most important number for you is the “available” memory. Make sure to only start a process if there is enough memory available. In case you are not familiar with your program observe the memory on the machine while running the program and cancel it in case it uses too much memory.  If there is too much memory used by all running processes the computer stores and retrieves data from secondary storage (disk) for use in main memory (RAM). If this is happening it will be indicated by increasing Swap numbers. This will slow down your computer and might eventually crash it.
+The most important number for you is the “available” memory. Make sure to only start a process if there is enough memory available. In case you are not familiar with your program observe the memory on the machine while running the program and cancel it in case it uses too much memory.  If there is too much memory used by all running processes the computer stores and retrieves data from secondary storage (disk) for use in main memory (RAM). If this is happening it will be indicated by increasing swap numbers. This will slow down your computer and might eventually crash it.
 
+### Connecting to other servers
+If the computer you're logged into is very busy, it's probably a good idea to find one that's not being used as heavily. We can connect to other computers using the secure shell protocol. For example:
 
-## 3 - Quality Score and trimming
+    $ ssh linux-desktop-1
 
-### 3.1 Inspection of sequencing files
-
-For this section, we are going to use the 16S rRNA sequences for the samples you collected during your field work. What is the difference between FASTA and FASTQ files? Which additional information do you get in a FASTQ file?
-
-Start by looking at the start of each the FASTQ files. Do you remember the command for it? Since we have a zipped file use zcat and pipe the output to the command.
-
-```
-$ cd ~/marmic_NGS2019/data/day_1/quality_trimming_checking/
-$ zcat fastq_files/20110414.R1.raw.fastq.gz | {command}
-```
-
-How would you count the sequences contained in the FASTQ file?
-
-```
-$ zcat fastq_files/20110414.R1.raw.fastq.gz | {command}
-```
-
-### 3.2 Quality checking
-
-Before you start working with the raw sequencing Illumina reads you should examine their quality. We will do this by using the program fastQC.
-
-```
-$ cd ~/marmNGS2018/data/day_1/quality_trimming_checking/
-```
-
-fastQC is installed in the /bioinf/software/ folder. Start by having a look at the help menu:
-``$ /bioinf/software/fastqc/fastqc-0.11.4/fastqc -h``
-
-Run fastQC on raw Illumina files using regular expression to capture all fasta files and create an output directory:
-
-```
-$ mkdir fastQC
-$ /bioinf/software/fastqc/fastqc-0.11.4/fastqc fastq_files/*.fastq.gz -o fastQC
-```
-
-Examine the output by opening up the html file that is generated:
-
-```
-$ firefox fastQC/*html
-```
-
-What do you observe? How does the quality look at the end of the reads?
-
-## 4. Quality trimming
-<p>Based on the fastQC output the Illumina reads have quite good overall quality, which slightly decreases at the end of the reads (position 150/151). Could you think of a reason for this? (Loss of base call accuracy with increasing sequencing cycles).<p>
-
-For removing low quality regions of the reads and potential adapter contaminations we will use the BBtool program bbduk.sh, which is great because it does both at the same time!
-Examine the help menu:
-
-```
-$ /bioinf/software/bbmap/bbmap-35.14/bbduk.sh -h
-```
-
-Run bbduk.sh on your files: The ref flag refers to a directory that is a part of the bbtool software download that contains Illumina adapter sequences. TruSeq adapters comprise the most common type of Illumina adapter used in sequencing but you should know this for sure. See this SeqAnswers post about recommendations for quality filtering PE Illumina reads with bbduk.sh.
-qtrim=rl (trim from right and left)
-trimq=20 (minimum quality score of 20)
-minlength=100 (minimum length after trimming for a read to be retained)
-
-
-```
-$ /bioinf/software/bbmap/bbmap-35.14/bbduk.sh in1=fastq_files/20110414.R1.raw.fastq.gz in2=fastq_files/20110414.R2.raw.fastq.gz out1=fastq_files/20110414.R1.clean.fastq.gz out2=fastq_files/20110414.R2.clean.fastq.gz ref=/bioinf/software/bbmap/bbmap-35.14/resources/truseq.fa.gz ktrim=r k=28 mink=12 hdist=1 tbo=t tpe=t qtrim=rl trimq=20 minlength=100
-```
-
-Now re-run fastqc on the quality-filtered reads and have a look at the differences.
-
-```
-$ /bioinf/software/fastqc/fastqc-0.11.4/fastqc fastq_files/*.clean.fastq.gz -o fastQC/
-```
+At the MPI we have a number of other servers meant for higher performance computing. These include the bigmem servers (1-4), and the HPC cluster. We won't use these in this course, but be aware of them should you have more compute intensive needs at a later date. 
