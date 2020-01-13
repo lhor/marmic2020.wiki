@@ -45,6 +45,7 @@ There's going to be a bunch of steps here, and you should try to understand the 
 ### What data are we using?
 When you prepared your samples on Sylt, you used barcoded forward primers in the amplification step. Remind yourself why you needed the barcodes. How does this relate to the data files you now have? What is the most likely difference between the two pairs of files (when the only difference in the file names is that one is L001 and the other L002)?
 Since we want to process all the data together, we can go ahead and combine the files using cat:
+
     $ cat 4419_A_run634_TCAGACGA_S4_L001_R1_001.fastq.gz 4419_A_run634_TCAGACGA_S4_L002_R1_001.fastq.gz > combined.R1.fastq.gz
     $ cat 4419_A_run634_TCAGACGA_S4_L001_R2_001.fastq.gz 4419_A_run634_TCAGACGA_S4_L002_R2_001.fastq.gz > combined.R2.fastq.gz
 
@@ -67,12 +68,14 @@ Since we're demultiplexing, we want to be really conservative about how we match
 Another interesting quirk of our data is that about 50% of the time the R1 and R2 designations are the wrong way round (i.e. the 5' end of our amplicon sequence is at the start of R2, and the 3' end at the end of R1). This means we need to run cutadapt twice, to find both correctly oriented and incorrectly oriented read pairs.
 
 Here we go! First make a directory for the demultiplexed reads, then find the correctly oriented reads
+    
     $ mkdir demultiplexed
     $ for i in ACGTAC ACTGCA AGAGTC AGCTGA CACAGT CAGTCA CATGAC CGATAT CGCGCG GACTAG GAGATC GATCGA; do
     $   /bioinf/software/cutadapt/cutadapt-1.15_slv/bin/cutadapt -g ${i}CCTACGGGNGGCWGCAG -G GACTACHVGGGTATCTAATCC -e 0 -O 23 -j 8 --discard-untrimmed -o demultiplexed/${i}.R1.for.fastq.gz -p demultiplexed/${i}.R2.for.fastq.gz combined.R1.fastq.gz combined.R2.fastq.gz
     $ done
 
 Now we do the same, but with the input files the other way round:
+
     # note we also change the output file names so we don't overwrite what we just created
     $ for i in ACGTAC ACTGCA AGAGTC AGCTGA CACAGT CAGTCA CATGAC CGATAT CGCGCG GACTAG GAGATC GATCGA; do
     $   /bioinf/software/cutadapt/cutadapt-1.15_slv/bin/cutadapt -g ${i}CCTACGGGNGGCWGCAG -G GACTACHVGGGTATCTAATCC -e 0 -O 23 -j 8 --discard-untrimmed -o demultiplexed/${i}.R1.rev.fastq.gz -p demultiplexed/${i}.R2.rev.fastq.gz combined.R2.fastq.gz combined.R1.fastq.gz
@@ -80,6 +83,7 @@ Now we do the same, but with the input files the other way round:
 
 Now we have a lot of files! Have a look in the demultiplexed/ directory to see for yourself.
 Let's merge the ones that were the wrong way round and the ones that were the right way round.
+
     $ for i in ACGTAC ACTGCA AGAGTC AGCTGA CACAGT CAGTCA CATGAC CGATAT CGCGCG GACTAG GAGATC GATCGA; do
     $   cat demultiplexed/${i}.R1.for.fastq.gz demultiplexed/${i}.R1.rev.fastq.gz > demultiplexed/${i}.R1.fastq.gz;
     $   cat demultiplexed/${i}.R2.for.fastq.gz demultiplexed/${i}.R2.rev.fastq.gz > demultiplexed/${i}.R2.fastq.gz;
