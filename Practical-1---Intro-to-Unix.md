@@ -1,7 +1,8 @@
-# Practical 1
 ## 1 - Data download
 
-Course data can be downloaded from /bioinf/transfer/marmic_NGS2020/. First change to your /bioinf/home/ directory. Before you download the data make sure you have enough storage in your home directory using the df command (~ XGB are needed). Then copy and paste the following rsync command. rsync efficiently transfers and synchronizes files across computer systems. Make sure you include the dot “.” at the end of the rsync command - this specifies the target location as the current directory (i.e. your home directory).
+Course data can be downloaded from /bioinf/transfer/marmic_NGS2020/. In house, everyone has two home directories where you can store and work on your data. One is /home/<your username>, the other is /bioinf/home/<your username>. In the /home/ directory you have 20 GB of fast SSD storage, and in /bioinf/home you have 250 GB of slower hard disk storage. For this practical, the data is sufficiently large that we need to be working in the /bioinf/home directory.
+
+To get the data for the course, first change to your /bioinf/home/ directory. Before you download the data make sure you have enough storage in your home directory using the df command (~ XGB are needed). Then copy and paste the following rsync command. rsync efficiently transfers and synchronizes files across computer systems. Make sure you include the dot “.” at the end of the rsync command - this specifies the target location as the current directory (i.e. your home directory).
 Commands:
 
 ```
@@ -17,42 +18,42 @@ https://owncloud.mpi-bremen.de/
 Before you start working on a new computer it is important that you make yourself familiar with the capacities of the computer. Two important aspects in this respect are the number of CPUs and the amount of RAM available.
 CPU
 A central processing unit (CPU) is the electronic circuitry within a computer that carries out the instructions of a computer program by performing the basic arithmetic, logical, control and input/output (I/O) operations specified by the instructions. Some compute tasks can be parallelized among multiple CPUs. Parallel computing is a type of computation in which many calculations or the execution of processes are carried out simultaneously.
-Let’s have a look how many CPUs there are on the linux-desktops:<br>
+Let’s have a look how many CPUs there are on the linux-desktops:
 
 ```
 $ lscpu
 ```
 
-And how do you know how many of these CPUs are still free for you to use to run your program?<br>
+And how do you know how many of these CPUs are still free for you to use to run your program?
 
 ```
 $ top
 ```
 
 First you will see who is running what on the machine. You can get an idea if someone is running parallel processes (if there are many entries of the same command or if the CPUs of a single line are say 1000% (100% CPU usage * 10 cores). It's always important to look at this before you start a job. Other people running programs will be affected by what you do. Play nice and practice good etiquette. You will quickly lose friends if you don't.
-Also, look at the load averages (and this post) to better understand machine CPU load. These are important. The linux-desktop machines have 40 CPUs/threads each. If all threads are running full speed, we expect load averages of 40. So a fully loaded single CPU = 1 (40 threads*1=40). This is like a crowded highway, but traffic is at least moving. If a CPU load exceeds 1 (or on the linux-desktop exceeds 40) there is traffic jam and everyone's job slows down. These types of conflicts are resolved by the operating system (OS). Traffic slows down but the machine will not crash. RAM conflicts are different (see below).<br>
+Also, look at the load averages (and this post) to better understand machine CPU load. These are important. The linux-desktop machines have 40 CPUs/threads each. If all threads are running full speed, we expect load averages of 40. So a fully loaded single CPU = 1 (40 threads*1=40). This is like a crowded highway, but traffic is at least moving. If a CPU load exceeds 1 (or on the linux-desktop exceeds 40) there is traffic jam and everyone's job slows down. These types of conflicts are resolved by the operating system (OS). Traffic slows down but the machine will not crash. RAM conflicts are different (see below).
 
-### RAM <br>
+### RAM 
 
 Random-access memory (RAM) is a form of computer data storage which stores frequently used program instructions to increase the general speed of a system. A RAM device allows data items to be read or written in almost the same amount of time irrespective of the physical location of data inside the memory. In contrast, with other direct-access data storage media such as hard disks, CD-RWs, DVD-RWs, the time required to read and write data varies significantly depending on their physical locations on the recording medium, due to mechanical limitations such as media rotation speeds and arm movement.
-First check to see how much memory there is on your linux-desktop:<br>
+First check to see how much memory there is on your linux-desktop:
 ```
 $ cat /proc/meminfo 
 ```
 
-And to check how much memory is currently available:<br>
+And to check how much memory is currently available:
 
 ```
 $ free -g
 ```
 
-Total	used	free	shared	   buff/cache	available<br>
+Total	used	free	shared	   buff/cache	available
 ```
 Mem:    125    18    23    0    84    105
 Swap:    0    0    0
 ```
 
-The most important number for you is the “available” memory. Make sure to only start a process if there is enough memory available. In case you are not familiar with your program observe the memory on the machine while running the program and cancel it in case it uses too much memory.  If there is too much memory used by all running processes the computer stores and retrieves data from secondary storage (disk) for use in main memory (RAM). If this is happening it will be indicated by increasing Swap numbers. This will slow down your computer and might eventually crash it.<br>
+The most important number for you is the “available” memory. Make sure to only start a process if there is enough memory available. In case you are not familiar with your program observe the memory on the machine while running the program and cancel it in case it uses too much memory.  If there is too much memory used by all running processes the computer stores and retrieves data from secondary storage (disk) for use in main memory (RAM). If this is happening it will be indicated by increasing Swap numbers. This will slow down your computer and might eventually crash it.
 
 
 ## 3 - Quality Score and trimming
@@ -74,7 +75,7 @@ How would you count the sequences contained in the FASTQ file?
 $ zcat fastq_files/20110414.R1.raw.fastq.gz | {command}
 ```
 
-### 3.2 Quality checking<br>
+### 3.2 Quality checking
 
 Before you start working with the raw sequencing Illumina reads you should examine their quality. We will do this by using the program fastQC.
 
@@ -85,7 +86,7 @@ $ cd ~/marmNGS2018/data/day_1/quality_trimming_checking/
 fastQC is installed in the /bioinf/software/ folder. Start by having a look at the help menu:
 ``$ /bioinf/software/fastqc/fastqc-0.11.4/fastqc -h``
 
-Run fastQC on raw Illumina files using regular expression to capture all fasta files and create an output directory:<br>
+Run fastQC on raw Illumina files using regular expression to capture all fasta files and create an output directory:
 
 ```
 $ mkdir fastQC
