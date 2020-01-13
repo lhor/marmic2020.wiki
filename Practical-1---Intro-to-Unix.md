@@ -62,3 +62,5 @@ If the computer you're logged into is very busy, it's probably a good idea to fi
     $ ssh linux-desktop-1
 
 At the MPI we have a number of other servers meant for higher performance computing. These include the bigmem servers (1-4), and the HPC cluster. We won't use these in this course, but be aware of them should you have more compute intensive needs at a later date. 
+
+For now, we're going to distribute you across the six linux-desktops so that we don't overload any one of them.
