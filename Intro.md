@@ -4,8 +4,8 @@ Course data can be downloaded from /bioinf/transfer/marmic_NGS2020/. First chang
 Commands:
 
 ```
-$ cd ~
-$ df -h ~
+$ cd /bioinf/home/<your username>
+$ df -h /bioinf/home/<your username>
 $ rsync -rv --bwlimit=10000 /bioinf/transfer/marmic_NGS2020 . 
 ```
 Course lectures can be downloaded from owncloud:
