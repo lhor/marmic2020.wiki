@@ -7,9 +7,9 @@ Commands:
 
 ```
 # don't forget to change your_username to your actual username
-cd /bioinf/home/your_username
-df -h /bioinf/home/your_username
-rsync -rv --bwlimit=10000 /bioinf/transfer/marmic_NGS2020 . 
+$ cd /bioinf/home/your_username
+$ df -h /bioinf/home/your_username
+$ rsync -rv --bwlimit=10000 /bioinf/transfer/marmic_NGS2020 . 
 ```
 Course lectures can be downloaded from owncloud:
 https://owncloud.mpi-bremen.de/
