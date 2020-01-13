@@ -1,6 +1,6 @@
-## 1 - Quality Scores
+## Quality Scores
 
-### 1.1 Inspection of sequencing files
+### 2.1 Inspection of sequencing files
 
 For this section, we're going to use the 16S rRNA gene sequences for the samples you collected during your field work on Sylt. What is the difference between FASTA and FASTQ files? Which additional information do you get in a FASTQ file? 
 
@@ -17,7 +17,7 @@ How would you count the sequences contained in the FASTQ file?
 $ zcat fastq_files/4419_A_run634_TCAGACGA_S4_L001_R1_001.fastq.gz | {command}
 ```
 
-### 1.2 Quality checking
+### 2.2 Quality checking
 
 Before you start working with the raw sequencing Illumina reads you should examine their quality. We will do this by using the program fastQC.
 
@@ -39,17 +39,17 @@ $ firefox fastQC/*html
 
 What do you observe? How does the quality look at the end of the reads? What explanation can you give for the patterns you see?
 
-## 2. Demultiplexing and removing PCR primers
+## Demultiplexing and removing PCR primers
 There's going to be a bunch of steps here, and you should try to understand the logic of what each one is doing. It's likely to be new to you though so don't get too bogged down in all of it. Just remember that if you have a problem similar to this one (and you almost certainly will at some point), you have an example here that can help and you'll have experience working through it step by step.
 
-### 2.1 What data are we using?
+### 2.3 What data are we using?
 When you prepared your samples on Sylt, you used barcoded forward primers in the amplification step. Remind yourself why you needed the barcodes. How does this relate to the data files you now have? What is the most likely difference between the two pairs of files (when the only difference in the file names is that one is L001 and the other L002)?
 Since we want to process all the data together, we can go ahead and combine the files using cat:
 
     $ cat 4419_A_run634_TCAGACGA_S4_L001_R1_001.fastq.gz 4419_A_run634_TCAGACGA_S4_L002_R1_001.fastq.gz > combined.R1.fastq.gz
     $ cat 4419_A_run634_TCAGACGA_S4_L001_R2_001.fastq.gz 4419_A_run634_TCAGACGA_S4_L002_R2_001.fastq.gz > combined.R2.fastq.gz
 
-### 2.2 Demultiplexing reads and trimming primers
+### 2.4 Demultiplexing reads and trimming primers
 Now we have all the reads together, we need to separate out which ones belong to which samples. We can combine this with trimming our forward and reverse primers using a program called cutadapt. First things first, let's look at the help menu:
 
     $ /bioinf/software/cutadapt/cutadapt-1.15_slv/bin/cutadapt -h
@@ -90,7 +90,7 @@ Let's merge the ones that were the wrong way round and the ones that were the ri
     $   rm demultiplexed/*for.fastq.gz demultiplexed/*rev.fastq.gz
     $ done
 
-### 2.3 Making the output useful for humans
+### 2.5 Making the output useful for humans
 Hooray! Now we have read pairs for each of our samples. But the names are kind of unhelpful. You have the correct names in the sample.names file. Let's rename the demultiplexed files to the sample names. 
 To do this we'll use a different loop syntax in bash to allow us to use both the parts of the sample.names file.
 
