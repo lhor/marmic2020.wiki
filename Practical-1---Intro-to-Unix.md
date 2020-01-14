@@ -64,3 +64,21 @@ If the computer you're logged into is very busy, it's probably a good idea to fi
 At the MPI we have a number of other servers meant for higher performance computing. These include the bigmem servers (1-4), and the HPC cluster. We won't use these in this course, but be aware of them should you have more compute intensive needs at a later date. 
 
 For now, we're going to distribute you across the six linux-desktops so that we don't overload any one of them.
+
+## 1.3 Getting things installed
+There's a lot of software we'll be using this week that isn't available on the servers already. In general, we've found the easiest way to install software that's not already available is to use the conda package manager. This is because you can't install software directly on the servers by yourself, and so with conda, you can install your own local versions of software. Another useful feature of conda is that you can create separate environments, which helps to avoid compatibility and dependency problems. We'll make use of these later in the week.
+
+To install conda, first change to your /home/ directory:
+
+    $ cd ~
+
+Then download the Miniconda installer script:
+
+    $ wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+
+Then run the installer:
+
+    $ bash Miniconda3-latest-Linux-x86_64.sh
+
+You will be asked a couple of questions, and you should say yes to them.
+By default conda activates the (base) environment. Right now we'll stick to that.
