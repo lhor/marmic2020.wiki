@@ -80,9 +80,11 @@ $ conda install -y -c conda-forge -c bioconda anvio=6.1
 $ conda install -y diamond=0.9.14
 $ anvi-self-test --suite mini
 ```
+
+###### test doesn't work because of a problem connecting to a web explored
 Activate anvio:
 ```
-$ conda activate anvio5
+$ conda activate anvio-6.1
 ```
 Anvio tutorial: In the day_2 folder on ~/marmic_NGS2019/data you’ll see a directory called anvio_example. Everything you need in order to do an analysis with anvio is in there. The mapping has already been done so don’t worry about that. <br>
 
