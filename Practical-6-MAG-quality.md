@@ -86,7 +86,7 @@ Activate anvio:
 ```
 $ conda activate anvio-6.1
 ```
-Anvio tutorial: In the day_2 folder on ~/marmic_NGS2019/data you’ll see a directory called anvio_example. Everything you need in order to do an analysis with anvio is in there. The mapping has already been done so don’t worry about that. <br>
+Anvi'o tutorial: In the day_2 folder on ~/marmic_NGS2019/data you’ll see a directory called anvio_example. Everything you need in order to do an analysis with anvio is in there. The mapping has already been done so don’t worry about that. <br>
 
 In general the steps to analyze your bins using anvi'o you should follow the following step-by-step:
 ```
@@ -102,9 +102,20 @@ To do step 5 you need to open chrome, then go to the web address for your linux-
 ```
 http://linux-desktop-X.mpi-bremen.de:8080
 ```
-For more info on the anvio metagenomic workflow, see: http://merenlab.org/2016/06/22/anvio-tutorial-v2/ 
+For more info on the anvi'o metagenomic workflow, see: http://merenlab.org/2016/06/22/anvio-tutorial-v2/ 
 Step 6: use anvi-summarize to summarise your bin collection - now you have all the information you need about your bins :)
 
+## GTDB-tk
+
+For this section, we are just going to explore the results for a collection of MAGs previously selected by us. The installation is not hard but it requires too much free space to run. Alternatively, you could also run it using Kbase. However, feel free to install it using conda (these are the instructions from https://github.com/Ecogenomics/GTDBTk).<br>
+
+1. Create a new conda environment: conda create -n gtdbtk
+2. Activate the environment: conda activate gtdbtk
+3. Install GTDB-Tk: conda install -c bioconda gtdbtk
+4. Download the reference package either manually or by running download-db.sh.
+5. Set the GTDBTK_DATA_PATH environment variable in {gtdbtk environment path}/etc/conda/activate.d/gtdbtk.sh to the reference package location.<br>
+
+Explore the results of GTDB-tk in today's folder. How do these results compare to checkM estimations?
 
 ## ANI and AAI
 
