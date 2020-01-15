@@ -102,10 +102,7 @@ Step 6: use anvi-summarize to summarise your bin collection - now you have all t
 
 ## ANI and AAI
 
-For checking relatedness among genomes/MAGs, we will perform pairwise average nucleotide identity (ANI) and average amino acid identity (AAI) comparisons. For instance, the former values are good to measure if two or more (draft) genomes belong to the same species. In case things didn't work for you we have also previously selected a group 
-
-The genome fasta-files of the “closest” relatives to the bins can be found here:
-~/marmic_NGS2019/data/day_3/reference_genomes_based_on_checkM_tree/
+For checking relatedness among genomes/MAGs, we will perform pairwise average nucleotide identity (ANI) and average amino acid identity (AAI) comparisons. For instance, the former values are good to measure if two or more (draft) genomes belong to the same species. In case things didn't work for you we have also previously selected a group of MAGs to work in this section. We have also added the predicted protein sequences for each MAG or feel free to do the protein prediction yourself.
 
 Compare AAI values among MAGs by running the aai.rb script: 
 ```
@@ -115,5 +112,6 @@ For ANI calculations, we can just run the ani.rb script using the genomic sequen
 ```
 $ ~/marmic_NGS2019/software/ani.rb -1 {Genome 1} -2 {Genomes 2} 
 ```
-Feel free to explore other options available in the ani.rb and aai.rb script.
-What can you say about the possible level of novelty of these bins? What is the level of relatedness between the bins and references detected by checkM?
+Feel free to explore other options available in the ani.rb and aai.rb script.<br>
+
+What can you say about the possible level of novelty of these bins? What is the level of relatedness between the bins and references detected by checkM?<br>
