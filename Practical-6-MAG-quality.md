@@ -11,7 +11,7 @@ $ tar xzvf checkm_data_2015_01_16.tar.gz
 After the files are unpacked, you need to tell checkM that you have the database available:
 
 ```
-$ checkm data setRoot .
+$ checkm data setRoot <database location>
 ```
 
 If everything went well you should be able to run checkM on your generated bins using a command like this one:
