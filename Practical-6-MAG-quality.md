@@ -88,11 +88,17 @@ $ conda activate anvio-6.1
 ```
 Anvio tutorial: In the day_2 folder on ~/marmic_NGS2019/data you’ll see a directory called anvio_example. Everything you need in order to do an analysis with anvio is in there. The mapping has already been done so don’t worry about that. <br>
 
+In general the steps to analyze your bins using anvi'o you should follow the following step-by-step:
+```
 Step 1: generate contigs database with anvi-gen-contigs-database <br>
 Step 2: look for single-copy genes with anvi-run-hmms <br>
 Step 3: profile your bam files using anvi-profile <br>
 Step 4: merge your profiles with anvi-merge <br>
-Step 5: visualize your assembly with anvi-interactive. You have the maxbin results in the collections.tsv file, and you can visualize this as an extra layer on your anvi-interactive visualization. To do this you need to open chrome, then go to the web address for your linux-desktop: (change X to your own linux desktop machine)<br>
+Step 5: visualize your assembly with anvi-interactive. 
+```
+
+To do step 5 you need to open chrome, then go to the web address for your linux-desktop: (change X to your own linux desktop machine)<br>
+
 ```
 http://linux-desktop-X.mpi-bremen.de:8080
 ```
