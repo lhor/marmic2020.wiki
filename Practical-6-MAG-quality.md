@@ -1,28 +1,32 @@
 # Completeness and Contamination using checkM
 
-One way of checking the quality of your bins is to look at the presence/absence/duplication of single-copy marker genes in the respective bins. There are several sets of single-copy marker genes used by different programs. Today we will show you an example using the program checkM. A nice feature of checkM is that in addition to the estimation of completeness and contamination it will place your bins in a reference phylogenomic tree. From that, you will directly get information about the approximate taxonomic classification of your bins.Unfortunately, checkM is not easy to install. So we executed it in advance for you. We first ran checkM using the original MaxBin output:<br>
+One way of checking the quality of your bins is to look at the presence/absence/duplication of single-copy marker genes in the respective bins. There are several sets of single-copy marker genes used by different programs. Today we will show you an example using the program checkM. A nice feature of checkM is that in addition to the estimation of completeness and contamination it will place your bins in a reference phylogenomic tree. From that, you will directly get information about the approximate taxonomic classification of your bins. Unfortunately, checkM is not easy to install but it is almost installed in the servers. We need to add a bit more files to make it work first. We first need to download the database to a local folder. MAKE SURE you are in a folder with enough space for the database and for a bunch of files that we will be generating.<br>
 
+First, let's download the database from source:
 ```
 $ wget https://data.ace.uq.edu.au/public/CheckM_databases/checkm_data_2015_01_16.tar.gz
 
 $ tar xzvf checkm_data_2015_01_16.tar.gz
 ```
-
-www
+After the files are unpacked, you need to tell checkM that you have the database available:
 
 ```
 $ checkm data setRoot .
 ```
 
+If everything went well you should be able to run checkM on your generated bins using a command like this one:
 
 ```
-$ checkm lineage_wf -f checkM_MaxBin_output/checkm_MaxBin.txt --tab_table -x fasta -t 16 --pplacer_threads 16 checkM_MaxBin/ checkM_MaxBin_output/
+$ checkm lineage_wf -f checkM_MaxBin_output_all/checkm_MaxBin.txt --tab_table -x fasta -t 10 --pplacer_threads 10 <folder with bins> <output location>
 ```
+If things went well after a couple of minutes you should be able to start analyzing the generated MAGs.
 See a part of the output file (~/marmic_NGS2019/data/day_3/checkM_MaxBin_output/checkM_MaxBin.txt) below:
 ```
-Bin_Id	Marker_lineage #genomes #markers #marker_sets Completeness Contamination		Strain_heterogeneity
-MaxBin.001	k__Archaea(UID2)	207	149	107	91.12	41.39	0.00
-MaxBin.002	k__Bacteria(UID1453)	901	171	117	69.37	0.00	0.00
+Bin Id  Marker lineage  # genomes       # markers       # marker sets   0       1       2       3       4       5+      Completeness    Contamination   Strain heterogeneity
+ACF_bins.001    o__Rickettsiales (UID3809)      83      324     211     145     175     4       0       0       0       50.38   1.03    75.00
+ACF_bins.002    k__Bacteria (UID203)    5449    99      53      80      19      0       0       0       0       27.67   0.00    0.00
+ACF_bins.003    k__Bacteria (UID203)    5449    99      53      89      6       4       0       0       0       10.12   0.69    75.00
+ACF_bins.004    o__Rickettsiales (UID3809)      83      324     211     130     130     58      6       0       0       56.95   22.74   36.84
 ```
 What do you think about the quality of these bins? 
 After refining these bins using anvi’o we have in total four bins. The checkM results for these look like this:
