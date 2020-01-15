@@ -19,7 +19,7 @@ If everything went well you should be able to run checkM on your generated bins 
 ```
 $ checkm lineage_wf -f checkM_MaxBin_output_all/checkm_MaxBin.txt --tab_table -x fasta -t 10 --pplacer_threads 10 <folder with bins> <output location>
 ```
-If things went well after a couple of minutes (~13 minutes) you should be able to start analyzing the MAGs you generated.<br>
+If things went well after a couple of minutes (~15 minutes) you should be able to start analyzing the MAGs you generated.<br>
 
 However, if things are not working for you, we have previously selected a group of 21 MAGs using the assemblies and co-assemblies of the metagenomes we are analyzing. Find the MAGs in today's folder. From this point forward, we will be referring to this last group of MAGs, however, the activities work for either set of MAGs. <br>
 
@@ -35,14 +35,12 @@ ACF_bins.004    o__Rickettsiales (UID3809)      83      324     211     130     
 What do you think about the quality of these bins? In the following activities we will be analyzing some of them using anvi'o. For now, let's analyze them a little further. We can ask checkM to give us a bit more taxonomical information using the `checkm tree` function incorporated in checkM.
 
 ```
-
+$ checkm tree_qa 01.selected-Bacteroidetes-comp90/ -o 2 -f detailed_checkM_selected-21 --tab_table
 ```
-Based on checkM genome tree () the “closest” relatives in the checkM tree are:
+Based on checkM genome tree the “closest” relatives in the checkM tree for the bin ACF_bins.006 are:
 ```
-Bin_1-contigs - IMG_640963037: Ulvibacter sp. SCB49
-Bin_2-contigs - IMG_2509276065 (quite distant): Deinococcus peraridilitoris KR-200, DSM 19664
-Bin_3-contigs - IMG_2518645582: Methanomassiliicoccus luminyensis B10
-Bin_4-contigs - IMG_641228499: Nitrosopumilus maritimus SCM1
+Bin Id	# unique markers (of 43)	# multi-copy	Insertion branch UID	Taxonomy (contained)	Taxonomy (sister lineage)	GC	Genome size (Mbp)	Gene count	Coding density	Translation table	# descendant genomes	Lineage: GC mean	Lineage: GC std	Lineage: genome size (Mbp) mean	Lineage: genome size (Mbp) std	Lineage: gene count mean	Lineage: gene count std
+ACF_bins.006	43	0	UID3410	k__Bacteria;p__Proteobacteria;c__Alphaproteobacteria;o__Rhodobacterales;f__Rhodobacteraceae	g__Roseobacter;s__Roseobacter_RCA_cluster	55.0641913186	2.492471	2492	0.9240893876	11	3	46.7395683218	7.40025086417	2.92510366667	0.555401840516	2984.0	614.866381149
 ```
 Keep in mind that you could also evaluate the completeness and contamination of MAGs by finding ‘essential’ protein sequences. Take a look at the ‘HMM.essential.rb’ script found in the course folder. This script is part of a larger collection of tools available at https://github.com/lmrodriguezr/enveomics. If you are interested in doing other meta(genomic) analyses, you will find many other useful scripts in this repository. 
 
@@ -55,11 +53,13 @@ Can you figure out how to run it? Once you have your protein translations you ar
 # Quality
 ## Anvi’o 
 ### Installation
-Feel free to explore the anvi’o documentation (it’s really helpful) but for installation follow the instructions below not the ones on the anvi’o website!
+Feel free to explore the anvi’o documentation (it’s really helpful) on the anvi’o website!
 
 ```
 http://merenlab.org/software/anvio/
 ```
+We are going to install Anvi'o now:<br>
+
 Step 1: install miniconda if you don’t have it already:
 ```
 $ wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
@@ -70,9 +70,15 @@ $ bash Miniconda3-latest-Linux-x86_64.sh
 ```
 You will have to enter yes at least once, probably 2 times
 $ source ~/.bashrc
+
 Step 2: get anvio:
 ```
-$ conda create -n anvio5 -c bioconda -c conda-forge anvio=5.3.0
+$ conda update conda
+$ conda create -n anvio-6.1 python=3.6
+$ conda activate anvio-6.1
+$ conda install -y -c conda-forge -c bioconda anvio=6.1
+$ conda install -y diamond=0.9.14
+$ anvi-self-test --suite mini
 ```
 Activate anvio:
 ```
