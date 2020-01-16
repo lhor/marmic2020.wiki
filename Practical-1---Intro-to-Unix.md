@@ -16,7 +16,7 @@ https://owncloud.mpi-bremen.de/
 
 ## 1.2 - Intro to Unix
 ### Some computer basics
-Before you start working on a new computer it is important that you make yourself familiar with the capacities of the machine. Two important aspects in this respect are the number of CPUs and the amount of RAM available.
+Before you start working on a new computer it's important that you make yourself familiar with the capacities of the machine. Two important aspects in this regard are the number of CPUs and the amount of RAM available.
 CPU
 A central processing unit (CPU) is the electronic circuitry within a computer that carries out the instructions of a computer program by performing the basic arithmetic, logical, control and input/output (I/O) operations specified by the instructions. Some compute tasks can be parallelized among multiple CPUs. Parallel computing is a type of computation in which many calculations or the execution of processes are carried out simultaneously.
 Let’s have a look how many CPUs there are on the linux-desktops:
@@ -66,7 +66,8 @@ At the MPI we have a number of other servers meant for higher performance comput
 For now, we're going to distribute you across the six linux-desktops so that we don't overload any one of them.
 
 ## 1.3 Getting things installed
-There's a lot of software we'll be using this week that isn't available on the servers already. In general, we've found the easiest way to install software that's not already available is to use the conda package manager. This is because you can't install software directly on the servers by yourself, and so with conda, you can install your own local versions of software. Another useful feature of conda is that you can create separate environments, which helps to avoid compatibility and dependency problems. We'll make use of these later in the week.
+There's a lot of software we'll be using this week that isn't available on the servers already. 
+In general, we've found the easiest way to install software that's not already available is to use the conda package manager. This is because you can't install software directly on the servers by yourself, and so with conda, you can install your own local versions of software. Another useful feature of conda is that you can create separate environments, which helps to avoid compatibility and dependency problems. We'll make use of these later in the week.
 
 To install conda, first change to your /home/ directory:
 
@@ -82,3 +83,15 @@ Then run the installer:
 
 You will be asked a couple of questions, and you should say yes to them.
 By default conda activates the (base) environment. Right now we'll stick to that.
+
+Next we want to install an R package called DADA2, which we'll be using later on today. First go ahead and open R
+
+    $ R
+
+Then DADA2 uses a BiocManager for installation rather than the usual install.packages() method:
+
+    > if (!requireNamespace("BiocManager", quietly = TRUE))
+          install.packages("BiocManager")
+    > BiocManager::install("dada2")
+
+This will take ages, so we'll leave it over lunch to install.
