@@ -85,20 +85,20 @@ Now we have a lot of files! Have a look in the demultiplexed/ directory to see f
 Let's merge the ones that were the wrong way round and the ones that were the right way round.
 
     $ for i in ACGTAC ACTGCA AGAGTC AGCTGA CACAGT CAGTCA CATGAC CGATAT CGCGCG GACTAG GAGATC GATCGA; do
-    $   cat demultiplexed/${i}.R1.for.fastq.gz demultiplexed/${i}.R1.rev.fastq.gz > demultiplexed/${i}.R1.fastq.gz;
-    $   cat demultiplexed/${i}.R2.for.fastq.gz demultiplexed/${i}.R2.rev.fastq.gz > demultiplexed/${i}.R2.fastq.gz;
-    $   rm demultiplexed/*for.fastq.gz demultiplexed/*rev.fastq.gz
+    $   cat demultiplexed/${i}.R1.for.fastq.gz demultiplexed/${i}.R1.rev.fastq.gz > demultiplexed/${i}.R1.fastq.gz
+    $   cat demultiplexed/${i}.R2.for.fastq.gz demultiplexed/${i}.R2.rev.fastq.gz > demultiplexed/${i}.R2.fastq.gz
     $ done
+    $ rm demultiplexed/*for.fastq.gz demultiplexed/*rev.fastq.gz
 
 ### 2.5 Making the output useful for humans
 Hooray! Now we have read pairs for each of our samples. But the names are kind of unhelpful. You have the correct names in the sample.names file. Let's rename the demultiplexed files to the sample names. 
 To do this we'll use a different loop syntax in bash to allow us to use both the parts of the sample.names file.
 
     $ cat sample.names | while read line; do
-    $  NAME=$( echo $line | awk '{ print $1 }' ); # create the $NAME variable and assign the sample name
-    $  BARCODE=$( echo $line | awk '{ print $2 }' ); # assign the barcode to $BARCODE
-    $  mv demultiplexed/${BARCODE}.R1.fastq.gz demultiplexed/${NAME}.R1.fastq.gz;
-    $  mv demultiplexed/${BARCODE}.R2.fastq.gz demultiplexed/${NAME}.R2.fastq.gz;
+    $  NAME=$( echo $line | awk '{ print $1 }' ) # create the $NAME variable and assign the sample name
+    $  BARCODE=$( echo $line | awk '{ print $2 }' ) # assign the barcode to $BARCODE
+    $  mv demultiplexed/${BARCODE}.R1.fastq.gz demultiplexed/${NAME}.R1.fastq.gz
+    $  mv demultiplexed/${BARCODE}.R2.fastq.gz demultiplexed/${NAME}.R2.fastq.gz
     $ done
 
 Now take a look at your demultiplexed/ directory! :)
