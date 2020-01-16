@@ -83,15 +83,3 @@ Then run the installer:
 
 You will be asked a couple of questions, and you should say yes to them.
 By default conda activates the (base) environment. Right now we'll stick to that.
-
-Next we want to install an R package called DADA2, which we'll be using later on today. First go ahead and open R
-
-    $ R
-
-Then DADA2 uses a BiocManager for installation rather than the usual install.packages() method:
-
-    > if (!requireNamespace("BiocManager", quietly = TRUE))
-          install.packages("BiocManager")
-    > BiocManager::install("dada2")
-
-This will take ages, so we'll leave it over lunch to install.
