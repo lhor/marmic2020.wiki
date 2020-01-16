@@ -17,7 +17,7 @@ https://owncloud.mpi-bremen.de/
 ## 1.2 - Intro to Unix
 ### Some computer basics
 Before you start working on a new computer it's important that you make yourself familiar with the capacities of the machine. Two important aspects in this regard are the number of CPUs and the amount of RAM available.
-CPU
+### CPU
 A central processing unit (CPU) is the electronic circuitry within a computer that carries out the instructions of a computer program by performing the basic arithmetic, logical, control and input/output (I/O) operations specified by the instructions. Some compute tasks can be parallelized among multiple CPUs. Parallel computing is a type of computation in which many calculations or the execution of processes are carried out simultaneously.
 Let’s have a look how many CPUs there are on the linux-desktops:
 
