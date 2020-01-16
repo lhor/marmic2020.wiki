@@ -118,7 +118,7 @@ For now though, we're just going to use a (relatively) simple plotting function 
       seqtab <- seqtab/rowSums(seqtab)
       seqtab <- seqtab[, sapply(seqtab, function(x) max(x)) >= min_abund]
       seqtab$sample <- rownames(seqtab)
-      seqtab.m <- melt(seqtab.copy)
+      seqtab.m <- melt(seqtab)
       seqtab.m <- seqtab.m[grep(taxon, seqtab.m$variable),]
       seqtab.m$variable <- gsub("NA", "uncultured", seqtab.m$variable)
       seqtab.m$variable <- as.character(seqtab.m$variable)
