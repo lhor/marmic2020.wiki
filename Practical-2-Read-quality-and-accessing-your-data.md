@@ -22,7 +22,8 @@ $ zcat fastq_files/4419_A_run634_TCAGACGA_S4_L001_R1_001.fastq.gz | {command}
 Before you start working with the raw sequencing Illumina reads you should examine their quality. We will do this by using the program fastQC.
 
 fastQC is installed in the /bioinf/software/ folder. Start by having a look at the help menu:
-``$ /bioinf/software/fastqc/fastqc-0.11.4/fastqc -h``
+
+    $ /bioinf/software/fastqc/fastqc-0.11.4/fastqc -h
 
 Run fastQC on raw Illumina files using a regular expression to capture all fasta files and create an output directory:
 
