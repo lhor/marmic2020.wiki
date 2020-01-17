@@ -128,7 +128,7 @@ Explore the generated outputs. The .tsv files have a summarized taxonomical anno
 ### IV. Explore and analyze the annotation of the 16S rRNA gene fragments
 An easier approach to visualize the taxonomical annotations is to generate Krona charts that can be opened using any web browser. To generate these charts, use the following command:
 ```
-$ ~/marmic_NGS2019/software/KronaTools-2.7/bin/./ImportRDP.pl -o {sample}.tax.html -m 50 -c {sample}.16SrRNA.tsv
+$ Software/KronaTools-2.7/bin/./ImportRDP.pl -o {sample}.tax.html -m 50 -c {sample}.16SrRNA.tsv
 ```
 Explore the taxonomic composition of the microbial communities from both metagenomic samples by opening the .html files. Which are the main differences between the metagenomic datasets? 
 
