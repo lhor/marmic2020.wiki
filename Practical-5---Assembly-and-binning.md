@@ -15,7 +15,7 @@ $ tar zvxf MEGAHIT-1.2.9-Linux-x86_64-static.tar.gz
 
 After the installation, explore the options available. First, we are going to assemble each metagenomic sample independently and also as a co-assembly depending on their sampling date or bloom stage.<br>
 
-Now we can run IDBA_UD as follows:
+Now we can run megahit as follows:
 
 ```
 $ megahit -1 sample.1.fa -2 sample.2.fa -o $sample -t 12 --min-contig-len 500
@@ -32,8 +32,8 @@ Have a look at the stats, what are the N50 and L50 values? How many contigs do y
 | D  |   |   |   |   |   |
 | E  |   |   |   |   |   |
 | F  |   |   |   |   |   |
-| ACF  |   |   |   |   |   |
-| BDE  |   |   |   |   |   |
+| ACF  | 245,294 | 1,792 | 33,621 | 344,377,223 | 214,729 |
+| BDE  | 279,903 | 1,506 | 45,279 | 361,373,736 | 244,986 |
 
 # Mapping and binning
  
