@@ -78,13 +78,13 @@ MASH compares sequence similarity between metagenomes/genomes/transcriptomes etc
 Commands:<br>
 
 ```
-$ mash sketch -p 10  -s 1000 -o mash_reference *fasta
+$ mash sketch -p 10  -s 1000 -o mash_reference *fa
 ```
 
 Why is this first step necessary?
 
 ```
-$ mash dist -p 10 mash_reference.msh *fasta > mash_output.txt
+$ mash dist -p 10 mash_reference.msh *fa > mash_output.txt
 ```
 Which of the metagenomes are more similar to each other, and which are more different? What might be the biological reason for the differences? Maybe the following command can help “sort” that out:
 
@@ -110,7 +110,7 @@ What other strategies would you use for extracting 16S rRNA gene fragments from 
 									
 The commands for extracting 16S rRNA gene fragments from the two metagenomes should look like this:
 ```
-/bioinf/software/sortmerna/sortmerna-2.0/bin/./sortmerna --reads F.1.fa --ref /bioinf/software/sortmerna/sortmerna-2.0/rRNA_databases/silva-bac-16s-id90.fasta,/bioinf/software/sortmerna/sortmerna-2.0/index/silva-bac-16s-db --fastx --aligned F.16SrRNA -v -a 10
+$ /bioinf/software/sortmerna/sortmerna-2.0/bin/./sortmerna --reads F.1.fa --ref /bioinf/software/sortmerna/sortmerna-2.0/rRNA_databases/silva-bac-16s-id90.fasta,/bioinf/software/sortmerna/sortmerna-2.0/index/silva-bac-16s-db --fastx --aligned F.16SrRNA -v -a 10
 ```
 Each run should take a couple of minutes.
 
@@ -128,7 +128,7 @@ Explore the generated outputs. The .tsv files have a summarized taxonomical anno
 ### IV. Explore and analyze the annotation of the 16S rRNA gene fragments
 An easier approach to visualize the taxonomical annotations is to generate Krona charts that can be opened using any web browser. To generate these charts, use the following command:
 ```
-$ ~/marmic_NGS2019/software/KronaTools-2.7/bin/./ImportRDP.pl -o COGITO_mtgs_1206.tax.html -m 50 -c COGITO_mtgs_1206.16SrRNA.tsv
+$ ~/marmic_NGS2019/software/KronaTools-2.7/bin/./ImportRDP.pl -o {sample}.tax.html -m 50 -c {sample}.16SrRNA.tsv
 ```
 Explore the taxonomic composition of the microbial communities from both metagenomic samples by opening the .html files. Which are the main differences between the metagenomic datasets? 
 
