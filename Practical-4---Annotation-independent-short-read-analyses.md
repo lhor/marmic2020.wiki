@@ -39,23 +39,22 @@ However, it is very likely you are interested in the Nonpareil curves for more t
 ?Nonpareil.set
 ```
 
-This functions needs a metadata file that follows this formatting (tab separated, but it could by anything supported by R). The following is an example available in Nonpareil's documentation:
+This function needs a metadata file that we already prepared for you:
 
 ```
-# samples.txt
-File        Name    Col
-SRS063417.1.L50.npo Posterior fornix        "#FFC8C8"
-SRS063287.1.L50.npo Buccal mucosa   "#FF7878"
-SRS062540.1.L50.npo Tongue dorsum   "#FF0303"
-SRS016335.1.L50.npo Stool   "#C8874C"
-SRS015574.1.L50.npo Supragingival plaque    "#E66478"
-SRS019087.1.L50.npo Anterior nares  "#DCDC82"
+File	Name	Col
+B.1.npo	S_20110328	"#EF476F"
+E.1.npo	S_20110404	"#FFD166"
+D.1.npo	S_20110407	"#06D6A0"
+A.1.npo	S_20110414	"#118AB2"
+C.1.npo	S_20110421	"#073B4C"
+F.1.npo	S_20110426	"#50514F"
 ```
 Thus, to generate the curves, I'd use the command below:
 
 ```
 library(Nonpareil);
-samples <- read.table('samples.txt', sep='\t', header=TRUE, as.is=TRUE);
+samples <- read.table('metadata.tsv', sep='\t', header=TRUE, as.is=TRUE);
 attach(samples);
 nps <- Nonpareil.set(File, col=Col, labels=Name,
 	 plot.opts=list(plot.observed=FALSE));
