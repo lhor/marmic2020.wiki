@@ -1,8 +1,8 @@
 ## 1.1 - Data download
 
-Course data can be downloaded from /bioinf/transfer/marmic_NGS2020/. In house, everyone has two home directories where you can store and work on your data. One is /home/your_username, the other is /bioinf/home/your_username. In the /home directory you have 20 GB of fast SSD storage, and in /bioinf/home you have 250 GB of slower hard disk storage. For this practical, the data is sufficiently large that we need to be working in the /bioinf/home directory.
+Course data can be downloaded from `/bioinf/transfer/marmic_NGS2020/`. In house, everyone has two home directories where you can store and work on your data. One is `/home/your_username`, the other is `/bioinf/home/your_username`. In the /home directory you have 20 GB of fast SSD storage, and in `/bioinf/home` you have 250 GB of slower hard disk storage. For this practical, the data is sufficiently large that we need to be working in the `/bioinf/home` directory.
 
-To get the data for the course, first change to your /bioinf/home/ directory. Before you download the data make sure you have enough storage in your home directory using the df command (~ XGB are needed). Then copy and paste the following rsync command. rsync efficiently transfers and synchronizes files across computer systems. Make sure you include the dot “.” at the end of the rsync command - this specifies the target location as the current directory (i.e. your home directory).
+To get the data for the course, first change to your `/bioinf/home/` directory. Before you download the data make sure you have enough storage in your home directory using the `df` command (~ XGB are needed). Then copy and paste the following rsync command. rsync efficiently transfers and synchronizes files across computer systems. Make sure you include the dot `.` at the end of the rsync command - this specifies the target location as the current directory (i.e. your home directory).
 Commands:
 
 ```
@@ -69,7 +69,7 @@ For now, we're going to distribute you across the six linux-desktops so that we 
 There's a lot of software we'll be using this week that isn't available on the servers already. 
 In general, we've found the easiest way to install software that's not already available is to use the conda package manager. This is because you can't install software directly on the servers by yourself, and so with conda, you can install your own local versions of software. Another useful feature of conda is that you can create separate environments, which helps to avoid compatibility and dependency problems. We'll make use of these later in the week.
 
-To install conda, first change to your /home/ directory:
+To install conda, first change to your `/home/` directory:
 
     $ cd ~
 
