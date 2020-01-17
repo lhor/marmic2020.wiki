@@ -26,12 +26,12 @@ Have a look at the stats, what are the N50 and L50 values? How many contigs do y
 
 | sample  | # of contigs  | N50 bp  | L50  | Assembly length bp  |  Longest contig bp |
 |---|---|---|---|---|---|
-| A  |   |   |   |   |   |
-| B  |   |   |   |   |   |
-| C  |   |   |   |   |   |
-| D  |   |   |   |   |   |
-| E  |   |   |   |   |   |
-| F  |   |   |   |   |   |
+| A  | | | | | |
+| B  | | | | | |
+| C  | | | | | |
+| D  | | | | | |
+| E  | | | | | |
+| F  | | | | | |
 | ACF  |245,294|1,792|33,621|344,377,223|214,729|
 | BDE  |279,903|1,506|45,279|361,373,736|244,986|
 
