@@ -63,8 +63,8 @@ Since we have lots of barcodes to find, it would be annoying to go through one b
     $   echo $i
     $ done
 
-We will substitute variables for our barcodes, and in our commands, we'll run cutadapt to find and trim the primers and barcodes, and write the demultiplexed reads to individual files for each barcode. The sequence of our forward primers is CCTACGGGNGGCWGCAG, while the reverse primer is GACTACHVGGGTATCTAATCC. We'll need to append the barcode sequence to the 5' end of the forward primer. 
-Since we're demultiplexing, we want to be really conservative about how we match and trim the sequences, which means we'll also use the -e and -O options. Take a look at the help menu and try to figure out why we need them. We can also use parallelism to speed things up using the -j option.
+We will substitute variables for our barcodes, and in our commands, we'll run cutadapt to find and trim the primers and barcodes, and write the demultiplexed reads to individual files for each barcode. The sequence of our forward primers is `CCTACGGGNGGCWGCAG`, while the reverse primer is `GACTACHVGGGTATCTAATCC`. We'll need to append the barcode sequence to the 5' end of the forward primer. 
+Since we're demultiplexing, we want to be really conservative about how we match and trim the sequences, which means we'll also use the `-e` and `-O` options. Take a look at the help menu and try to figure out why we need them. We can also use parallelism to speed things up using the `-j` option.
 
 Another interesting quirk of our data is that about 50% of the time the R1 and R2 designations are the wrong way round (i.e. the 5' end of our amplicon sequence is at the start of R2, and the 3' end at the end of R1). This means we need to run cutadapt twice, to find both correctly oriented and incorrectly oriented read pairs.
 
@@ -92,7 +92,7 @@ Let's merge the ones that were the wrong way round and the ones that were the ri
     $ rm demultiplexed/*for.fastq.gz demultiplexed/*rev.fastq.gz
 
 ### 2.5 Making the output useful for humans
-Hooray! Now we have read pairs for each of our samples. But the names are kind of unhelpful. You have the correct names in the sample.names file. Let's rename the demultiplexed files to the sample names. 
+Hooray! Now we have read pairs for each of our samples. But the names are kind of unhelpful. You have the correct names in the `sample.names` file. Let's rename the demultiplexed files to the sample names. 
 To do this we'll use a different loop syntax in bash to allow us to use both the parts of the sample.names file.
 
     $ cat sample.names | while read line; do
