@@ -51,8 +51,9 @@ For this practical, we'll be annotating some of the MAGs that you created over t
 
 
 # Some helpful prokka parsing commands
+These work for most prokka versions, but yours could be different, so look at the output and see if it looks nice. If it doesn't, you might need to look at what the columns contain in the `.tbl` and `.tsv` files.
     
-    # Change $NAME for your MAG name (without the fasta extension)
+    # Change $NAME for your MAG name (without the fasta extension).
     $ cat ${NAME}/${NAME}.tbl | egrep "^>|locus_tag" | tr "\n" " " | sed 's/>/\n/g' | sed 's/locus_tag//g' | sed -r 's/\s+/\t/g' | sed 's/Feature.......//'| sed 's/$/\n/' | while read line; do CONTIG=$(echo $line | sed 's/\s.*//'); echo $line | sed "s/\s/%%${CONTIG}\t/g"; done | sed 's/%%/\n/g' | uniq | awk 'NF==2' > ${NAME}/${NAME}_tmp.tbl
 
     $ cat ${NAME}/${NAME}.tsv | awk -v OFS='\t' -F'\t' '!seen[$1]++ { if ($5 ~ /./) print $5; else if ($5 ~ // && $4 ~ /./) print $4; else if ($5 ~ // && $4 ~ // && $3 ~ /./) print $3}' | sed '1d' | paste ${NAME}/${NAME}_tmp.tbl - > ${NAME}/${NAME}_gene_table.txt
@@ -60,3 +61,16 @@ For this practical, we'll be annotating some of the MAGs that you created over t
     $ sed -i 's/^.........//' ${NAME}/${NAME}_gene_table.txt
 
     $ mv ${NAME}/${NAME}_gene_table.tmp ${NAME}/${NAME}_gene_table.txt
+
+Now to add the cazymes and TonBs:
+
+    # adjust your out.dm file extensions to match your naming for the dbcan and pfam outputs
+    $ bash ~/dbCAN/hmmscan-parser.sh ${NAME}/${NAME}.out.dm > ${NAME}/${NAME}_CAZymes.tmp
+    $ awk -F'\t' -v OFS='\t' 'FNR==NR{a[$3]=$1;next} { if ($2 in a) print $0,a[$2]; else print $0 "\t"}' ${NAME}/${NAME}_CAZymes.tmp ${NAME}/${NAME}_gene_table.txt | sed 's/\.hmm//' > ${NAME}/${NAME}_tmp.txt
+    $ mv ${NAME}/${NAME}_tmp.txt ${NAME}/${NAME}_gene_table.txt
+
+    $ bash ~/dbCAN/hmmscan-parser.sh ${NAME}/${NAME}_TonB.out.dm > ${NAME}/${NAME}_TonB.tmp
+    $ awk -F'\t' -v OFS='\t' 'FNR==NR{a[$3]=$1;next} { if ($2 in a) print $0,a[$2]; else print $0 "\t"}' ${NAME}/${NAME}_TonB.tmp ${NAME}/${NAME}_gene_table.txt > ${NAME}/${NAME}_tmp.txt
+
+    $ mv ${NAME}/${NAME}_tmp.txt ${NAME}/${NAME}_gene_table.txt
+
