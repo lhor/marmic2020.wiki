@@ -64,13 +64,14 @@ These work for most prokka versions, but yours could be different, so look at th
 
 Now to add the cazymes and TonBs:
 
-    # adjust your out.dm file extensions to match your naming for the dbcan and pfam outputs
+    # adjust your out.dm file extensions to match your naming for the DBcan and pfam outputs, and also the path to your hmmparser.sh script.
+    # DBcan
     $ bash ~/dbCAN/hmmscan-parser.sh ${NAME}/${NAME}.out.dm > ${NAME}/${NAME}_CAZymes.tmp
     $ awk -F'\t' -v OFS='\t' 'FNR==NR{a[$3]=$1;next} { if ($2 in a) print $0,a[$2]; else print $0 "\t"}' ${NAME}/${NAME}_CAZymes.tmp ${NAME}/${NAME}_gene_table.txt | sed 's/\.hmm//' > ${NAME}/${NAME}_tmp.txt
     $ mv ${NAME}/${NAME}_tmp.txt ${NAME}/${NAME}_gene_table.txt
 
+    # TonBs
     $ bash ~/dbCAN/hmmscan-parser.sh ${NAME}/${NAME}_TonB.out.dm > ${NAME}/${NAME}_TonB.tmp
     $ awk -F'\t' -v OFS='\t' 'FNR==NR{a[$3]=$1;next} { if ($2 in a) print $0,a[$2]; else print $0 "\t"}' ${NAME}/${NAME}_TonB.tmp ${NAME}/${NAME}_gene_table.txt > ${NAME}/${NAME}_tmp.txt
-
     $ mv ${NAME}/${NAME}_tmp.txt ${NAME}/${NAME}_gene_table.txt
 
