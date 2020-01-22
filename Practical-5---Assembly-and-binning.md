@@ -69,14 +69,14 @@ $ conda create -n anvio-6.1 python=3.6
 $ conda activate anvio-6.1
 $ conda install -y -c conda-forge -c bioconda anvio=6.1
 $ conda install -y diamond=0.9.14
-$ anvi-self-test --suite mini
 ```
-The self-test might fail if it can't locate the web browser, but that's ok.
-
 Activate anvio:
 ```
 $ conda activate anvio-6.1
+$ anvi-setup-scg-databases
+$ anvi-self-test --suite mini
 ```
+The self-test might fail if it can't locate the web browser, but that's ok.
 ### Anvi'o tutorial
 
 Step 1: Select one assembly you want to investigate (from A-F) and use `anvi-script-reformat-fasta` to set the minimum contig length to 1500 base pairs. Reformat the headers (so anvi'o can understand them) with:
@@ -91,7 +91,7 @@ Step 1: Select one assembly you want to investigate (from A-F) and use `anvi-scr
 
 Next use `anvi-gen-contigs-database` to create the anvi'o contigs database
 
-Step 2: look for single-copy genes with `anvi-run-hmms`. (Use 8 threads to speed it up)
+Step 2: look for single-copy genes with `anvi-run-hmms`, then assign taxonomy to them with `anvi-run-scg-taxonomy`. (Use 8 threads to speed both up).  
 
 Step 3: map reads from the six single metagenomes A-F to your chosen assembly using bbmap (try a loop round all 5 lines of code to make this process easier):
     
