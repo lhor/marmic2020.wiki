@@ -105,7 +105,7 @@ Step 4: use `anvi-profile` to profile your `.bam` files. This will require a loo
 
 Step 5: merge your profiles with `anvi-merge`
 
-Step 6: import your maxbin results with `anvi-import-collection`. This requires a bit of thought, since your maxbin results use the old format headers, which won't match the reformatted headers in the anvi'o database. Compare the headers and see what needs changing. 
+Step 6: import your maxbin results with `anvi-import-collection`. This requires a bit of thought, since your maxbin results use the old format headers, which won't match the reformatted headers in the anvi'o database. You can use the `sed` command from before to format your maxbin collection file you'll import.  
 
 Step 7: visualise your maxbin results with `anvi-refine`
 
