@@ -70,7 +70,7 @@ $ conda activate anvio-6.1
 $ conda install -y -c conda-forge -c bioconda anvio=6.1
 $ conda install -y diamond=0.9.14
 ```
-Activate anvio:
+Activate anvio and run setup and tests:
 ```
 $ conda activate anvio-6.1
 $ anvi-setup-scg-databases
