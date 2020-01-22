@@ -80,7 +80,9 @@ $ conda activate anvio-6.1
 ### Anvi'o tutorial
 
 Step 1: Select one assembly you want to investigate (from A-F) and use `anvi-script-reformat-fasta` to reformat the headers (`--simplify-headers`) and set the minimum contig length to 1500 base pairs. 
+
 Step 2: look for single-copy genes with `anvi-run-hmms`. (Use 8 threads to speed it up)
+
 Step 3: map reads from the six single metagenomes A-F to your chosen assembly using bbmap (try a loop round all 5 lines of code to make this process easier):
     
     $ bbmap.sh ref=$ASSEMBLY in=$READS.1.fa in2=$READS.2.fa outm=$READS.vs.$ASSEMBLY.bam threads=8 nodisk=t minid=0.99 idfilter=0.97 fast=t
@@ -90,8 +92,11 @@ Step 3: map reads from the six single metagenomes A-F to your chosen assembly us
     $ rm $READS.vs.$ASSEMBLY.bam
 
 Step 4: use `anvi-profile` to profile your `.bam` files. This will require a loop, and you should speed things up by using 8 threads. This step takes maybe 25 mins, so feel free to take a break.
+
 Step 5: merge your profiles with `anvi-merge`
+
 Step 6: import your maxbin results with `anvi-import-collection`
+
 Step 7: visualise your maxbin results with `anvi-refine`
 
 To do step 7 you need to open chrome (firefox won't work), then go to the web address for your linux-desktop: (change X to your own linux desktop machine)<br>
