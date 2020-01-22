@@ -79,7 +79,17 @@ $ conda activate anvio-6.1
 ```
 ### Anvi'o tutorial
 
-Step 1: Select one assembly you want to investigate (from A-F) and use `anvi-script-reformat-fasta` to reformat the headers (`--simplify-headers`) and set the minimum contig length to 1500 base pairs. 
+Step 1: Select one assembly you want to investigate (from A-F) and use `anvi-script-reformat-fasta` to set the minimum contig length to 1500 base pairs. Reformat the headers (so anvi'o can understand them) with:
+
+    $ sed 's/=/_/g;s/\./_/g;s/\s/_/g' $ASSEMBLY > $ASSEMBLY.simple-headers.fa
+
+    # sed syntax is weird (you may have seen it before but maybe not). 
+    # Above, we're using the substitute command `s`, then in the `/=/_/` 
+    # we're specifying replace `=` with `_`. The `/` is just a delimiter.
+    # Finally the `g` indicates do this globally 
+    # (i.e. every instance on each line, not just the first).
+
+Next use `anvi-gen-contigs-database` to create the anvi'o contigs database
 
 Step 2: look for single-copy genes with `anvi-run-hmms`. (Use 8 threads to speed it up)
 
@@ -95,7 +105,7 @@ Step 4: use `anvi-profile` to profile your `.bam` files. This will require a loo
 
 Step 5: merge your profiles with `anvi-merge`
 
-Step 6: import your maxbin results with `anvi-import-collection`
+Step 6: import your maxbin results with `anvi-import-collection`. This requires a bit of thought, since your maxbin results use the old format headers, which won't match the reformatted headers in the anvi'o database. Compare the headers and see what needs changing. 
 
 Step 7: visualise your maxbin results with `anvi-refine`
 
