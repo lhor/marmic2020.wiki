@@ -53,5 +53,55 @@ $ Software/MaxBin-2.2.7/run_MaxBin.pl -min_contig_length 1500 -thread 10
 
 What did we get as an output from MaxBin? Try to run stats.sh on your bins like we did before for the assembly and see what you think of the output. Think about what we know and what we don’t know about these bins; we’ll talk more tomorrow about how we can check that we’ve recovered the genomes that were in the original dataset and how we can further investigate them.
 
+## Anvi’o 
+For this practical we'll start giving you fewer things to directly copy and paste, to get you working out how to run programs oyurselves. Good luck!
+### Installation
+Feel free to explore the anvi’o documentation (it’s really helpful) on the anvi’o website!
+
+```
+http://merenlab.org/software/anvio/
+```
+
+Get anvio:
+```
+$ conda update conda
+$ conda create -n anvio-6.1 python=3.6
+$ conda activate anvio-6.1
+$ conda install -y -c conda-forge -c bioconda anvio=6.1
+$ conda install -y diamond=0.9.14
+$ anvi-self-test --suite mini
+```
+The self-test might fail if it can't locate the web browser, but that's ok.
+
+Activate anvio:
+```
+$ conda activate anvio-6.1
+```
+### Anvi'o tutorial
+
+Step 1: Select one assembly you want to investigate (from A-F) and use `anvi-script-reformat-fasta` to reformat the headers (`--simplify-headers`) and set the minimum contig length to 1500 base pairs. 
+Step 2: look for single-copy genes with `anvi-run-hmms`. (Use 8 threads to speed it up)
+Step 3: map reads from the six single metagenomes A-F to your chosen assembly using bbmap (try a loop round all 5 lines of code to make this process easier):
+    
+    $ bbmap.sh ref=$ASSEMBLY in=$READS.1.fa in2=$READS.2.fa outm=$READS.vs.$ASSEMBLY.bam threads=8 nodisk=t minid=0.99 idfilter=0.97 fast=t
+    $ samtools faidx $ASSEMBLY
+    $ samtools view -@ 8 -q 10 -F 4 -bt $ASSEMBLY.fai $READS.vs.$ASSEMBLY.bam | samtools sort -@ 8 -m 2G -T  $READS.vs.$ASSEMBLY.intermediate -o $READS.vs.$ASSEMBLY.sorted.bam
+    $ samtools index $READS.vs.$ASSEMBLY.sorted.bam
+    $ rm $READS.vs.$ASSEMBLY.bam
+
+Step 4: use `anvi-profile` to profile your `.bam` files. This will require a loop, and you should speed things up by using 8 threads. This step takes maybe 25 mins, so feel free to take a break.
+Step 5: merge your profiles with `anvi-merge`
+Step 6: import your maxbin results with `anvi-import-collection`
+Step 7: visualise your maxbin results with `anvi-refine`
+
+To do step 7 you need to open chrome (firefox won't work), then go to the web address for your linux-desktop: (change X to your own linux desktop machine)<br>
+
+```
+http://linux-desktop-X.mpi-bremen.de:8080
+```
+For more info on the anvi'o metagenomic workflow, see: http://merenlab.org/2016/06/22/anvio-tutorial-v2/ 
+
+Step 8: use anvi-summarize to summarise your bin collection - now you have all the information you need about your bins :)
+
 
 
