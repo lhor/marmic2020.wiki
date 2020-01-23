@@ -50,61 +50,6 @@ $ /bioinf/software/Prodigal/Prodigal-2.6.2/prodigal -h
 ```
 Can you figure out how to run it? Once you have your protein translations you are ready. Use the HMM.essential.rb script and compare the completeness/contamination to the values you previously obtained using checkM. Why do you think these values are not the same?
 
-# Quality
-## Anvi’o 
-### Installation
-Feel free to explore the anvi’o documentation (it’s really helpful) on the anvi’o website!
-
-```
-http://merenlab.org/software/anvio/
-```
-We are going to install Anvi'o now:<br>
-
-Step 1: install miniconda if you don’t have it already:
-```
-$ wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
-```
-After the download is finished:
-```
-$ bash Miniconda3-latest-Linux-x86_64.sh
-```
-You will have to enter yes at least once, probably 2 times
-$ source ~/.bashrc
-
-Step 2: get anvio:
-```
-$ conda update conda
-$ conda create -n anvio-6.1 python=3.6
-$ conda activate anvio-6.1
-$ conda install -y -c conda-forge -c bioconda anvio=6.1
-$ conda install -y diamond=0.9.14
-$ anvi-self-test --suite mini
-```
-
-###### test doesn't work because of a problem connecting to a web explored
-Activate anvio:
-```
-$ conda activate anvio-6.1
-```
-Anvi'o tutorial: In the day_2 folder on ~/marmic_NGS2019/data you’ll see a directory called anvio_example. Everything you need in order to do an analysis with anvio is in there. The mapping has already been done so don’t worry about that. <br>
-
-In general the steps to analyze your bins using anvi'o you should follow the following step-by-step:
-```
-Step 1: generate contigs database with anvi-gen-contigs-database <br>
-Step 2: look for single-copy genes with anvi-run-hmms <br>
-Step 3: profile your bam files using anvi-profile <br>
-Step 4: merge your profiles with anvi-merge <br>
-Step 5: visualize your assembly with anvi-interactive. 
-```
-
-To do step 5 you need to open chrome, then go to the web address for your linux-desktop: (change X to your own linux desktop machine)<br>
-
-```
-http://linux-desktop-X.mpi-bremen.de:8080
-```
-For more info on the anvi'o metagenomic workflow, see: http://merenlab.org/2016/06/22/anvio-tutorial-v2/ 
-Step 6: use anvi-summarize to summarise your bin collection - now you have all the information you need about your bins :)
-
 ## GTDB-tk
 
 For this section, we are just going to explore the results for a collection of MAGs previously selected by us. The installation is not hard but it requires too much free space to run. Alternatively, you could also run it using Kbase. However, feel free to install it using conda (these are the instructions from https://github.com/Ecogenomics/GTDBTk).<br>
