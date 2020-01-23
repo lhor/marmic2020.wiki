@@ -54,14 +54,14 @@ $ Software/MaxBin-2.2.7/run_MaxBin.pl -min_contig_length 1500 -thread 10
 What did we get as an output from MaxBin? Try to run stats.sh on your bins like we did before for the assembly and see what you think of the output. Think about what we know and what we don’t know about these bins; we’ll talk more tomorrow about how we can check that we’ve recovered the genomes that were in the original dataset and how we can further investigate them.
 
 ## Anvi’o 
-For this practical we'll start giving you fewer things to directly copy and paste, to get you working out how to run programs oyurselves. Good luck!
-### Installation
+For this part of the practical we'll start giving you fewer things to directly copy and paste, to get you working out how to run programs yourselves. Good luck!
+
 Feel free to explore the anvi’o documentation (it’s really helpful) on the anvi’o website!
 
 ```
 http://merenlab.org/software/anvio/
 ```
-
+### Installation
 Get anvio:
 ```
 $ conda update conda
