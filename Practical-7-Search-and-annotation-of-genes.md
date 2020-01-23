@@ -1,6 +1,6 @@
 # Search and annotation of PULs in MAGs
 
-For this practical, we'll be annotating some of the MAGs that you created over the last two days. Hopefully by now you're feeling much more comfortable with command line tasks and running programs, understanding the outputs that you get and so on. So for this practical the instructions are as follows:
+For this practical, we'll be annotating some of the MAGs that you created over the last two days (preferably Flavobacteria, but you can also try Gammaproteobacteria or Verrucomicrobia if you don't mind running the risk of being disappointed). Hopefully by now you're feeling much more comfortable with command line tasks and running programs, and understanding the outputs that you get and so on. So for this practical the instructions are as follows:
 
 1. Use prokka to provide a first annotation. If you don't have it you can use conda to install it. For prokka I recommend using the `--metagenome` option, the `--cpus` option, the `--compliant` option, and naming `--outdir` the same as the MAG but without the file extension. 
 2. Download the dbCAN database from their website (you want the file dbCAN-HMMdb-v8.txt, and the hmmscan-parser tool). Use `hmmpress` to prepare the database, then `hmmscan` against the prokka generated `.faa` file of your Bacteroidetes MAG of choice. (Hint - use the `--domtblout` option to generate a formatted output file that's easier to parse later and, for convenience, use the MAG name in the output file name).
