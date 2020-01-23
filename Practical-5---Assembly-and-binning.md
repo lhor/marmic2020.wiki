@@ -115,7 +115,7 @@ To do step 7 you need to open chrome (firefox won't work), then go to the web ad
 http://linux-desktop-X.mpi-bremen.de:8080
 ```
 
-Step 8: use anvi-summarize to summarise your refined bin collection - now you have all the information you need about your bins :)
+Step 8: use `anvi-summarize` to summarise your refined bin collection - now you have all the information you need about your bins :)
 
 For more info on the anvi'o metagenomic workflow, see: http://merenlab.org/2016/06/22/anvio-tutorial-v2/ 
 
