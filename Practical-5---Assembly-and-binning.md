@@ -18,7 +18,7 @@ After the installation, explore the options available. First, we are going to as
 Now we can run megahit as follows:
 
 ```
-$ megahit -1 sample.1.fa -2 sample.2.fa -o $sample -t 12 --min-contig-len 500
+$ megahit -1 sample.1.fa -2 sample.2.fa -o $sample -t 8 --min-contig-len 500
 ```
 The assembly of independent samples should take ~ 1hr. Once you have an assembly, you can use the stats.sh program from bbmap (/bioinf/software/bbmap) on the contigs file to get some basic information about it. We are also going to test co-assemblies. How would you do the co-assembly of metagenomic samples?<br>
 
@@ -47,9 +47,9 @@ $ export PATH=/bioinf/software/fraggenescan/fraggenescan-1.19:/bioinf/software/b
 Next you can run MaxBin. Use 
 
 ```
-$ Software/MaxBin-2.2.7/run_MaxBin.pl -min_contig_length 1500 -thread 10
+$ Software/MaxBin-2.2.7/run_MaxBin.pl -min_contig_length 1500 -thread 8
 ```
-... and the reads we used for the assembly. Don’t use more than 4 threads.<br>
+... and the reads we used for the assembly. Don’t use more than 8 threads.<br>
 
 What did we get as an output from MaxBin? Try to run stats.sh on your bins like we did before for the assembly and see what you think of the output. Think about what we know and what we don’t know about these bins; we’ll talk more tomorrow about how we can check that we’ve recovered the genomes that were in the original dataset and how we can further investigate them.
 
