@@ -60,7 +60,7 @@ For this section, we are just going to explore the results for a collection of M
 4. Download the reference package either manually or by running `download-db.sh`.
 5. Set the `GTDBTK_DATA_PATH` environment variable in `{gtdbtk environment path}/etc/conda/activate.d/gtdbtk.sh` to the reference package location.<br>
 
-Explore the results of GTDB-tk in today's folder. There's an arb tree you can view (you first have to go to an arb server `$ ssh arb`, then run `arb` from the command line). How do these results compare to checkM estimations?
+Explore the results of GTDB-tk in today's folder. There's an arb tree you can view (you first have to go to an arb server `$ ssh arb-X` (put in an number from 1 to 3 in place of the X), then run `arb` from the command line). How do these results compare to checkM estimations?
 
 ## ANI and AAI
 
