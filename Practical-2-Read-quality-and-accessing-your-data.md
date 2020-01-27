@@ -93,7 +93,7 @@ Let's merge the ones that were the wrong way round and the ones that were the ri
 
 ### 2.5 Making the output useful for humans
 Hooray! Now we have read pairs for each of our samples. But the names are kind of unhelpful. You have the correct names in the `sample.names` file. Let's rename the demultiplexed files to the sample names. 
-To do this we'll use a different loop syntax in bash to allow us to use both the parts of the sample.names file.
+To do this we'll use a different loop syntax in bash to allow us to use both the parts of the `sample.names` file.
 
     $ cat sample.names | while read line; do
     $  NAME=$( echo $line | awk '{ print $1 }' ) # create the $NAME variable and assign the sample name
