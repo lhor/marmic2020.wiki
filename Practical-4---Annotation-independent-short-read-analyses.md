@@ -1,5 +1,11 @@
 ## Nonpareil
 
+First, transfer the data from the course folder and do use the `gunzip` command to unpack the data:
+
+```
+$ gunzip *.fa
+```
+
 If [Nonpareil](https://github.com/lmrodriguezr/nonpareil) is not already available, install it using conda:
 
 ```
