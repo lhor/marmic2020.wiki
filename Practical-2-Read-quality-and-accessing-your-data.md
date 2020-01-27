@@ -82,7 +82,7 @@ Now we do the same, but with the input files the other way round:
     $   /bioinf/software/cutadapt/cutadapt-1.15_slv/bin/cutadapt -g ${i}CCTACGGGNGGCWGCAG -G GACTACHVGGGTATCTAATCC -e 0 -O 23 -j 8 --discard-untrimmed -o demultiplexed/${i}.R1.rev.fastq.gz -p demultiplexed/${i}.R2.rev.fastq.gz combined.R2.fastq.gz combined.R1.fastq.gz
     $ done
 
-Now we have a lot of files! Have a look in the demultiplexed/ directory to see for yourself.
+Now we have a lot of files! Have a look in the `demultiplexed/` directory to see for yourself.
 Let's merge the ones that were the wrong way round and the ones that were the right way round.
 
     $ for i in ACGTAC ACTGCA AGAGTC AGCTGA CACAGT CAGTCA CATGAC CGATAT CGCGCG GACTAG GAGATC GATCGA; do
