@@ -1,6 +1,6 @@
 ## Nonpareil
 
-First, transfer the data from the course folder and do use the `gunzip` command to unpack the data:
+First, transfer the data from the course folder and use the `gunzip` command to unpack the data:
 
 ```
 $ gunzip *.fa
