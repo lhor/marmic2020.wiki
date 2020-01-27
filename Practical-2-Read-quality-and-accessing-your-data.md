@@ -29,7 +29,7 @@ Run fastQC on raw Illumina files using a regular expression to capture all fasta
 
 ```
 $ mkdir fastQC
-$ /bioinf/software/fastqc/fastqc-0.11.4/fastqc fastq_files/*.fastq.gz -o fastQC
+$ /bioinf/software/fastqc/fastqc-0.11.4/fastqc *.fastq.gz -o fastQC
 ```
 
 Examine the output by opening up the html file that is generated:
