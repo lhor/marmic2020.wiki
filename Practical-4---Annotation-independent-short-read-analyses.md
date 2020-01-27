@@ -126,7 +126,7 @@ The detected 16S rRNA gene fragments are saved in the .16SrRNA.fa files derived 
 
 The RDP classifier is a quick and efficient tool to classify 16S rRNA gene sequences but also fragments. The following command will classify the 16S rRNA gene fragments using RDP’s taxonomy for each metagenome:
 ```
-$ java -Xmx1g -jar Software/rdp_classifier_2.12/dist/classifier.jar classify -b F.16SrRNA.bootstrap -h F.16SrRNA.tsv -o F.16SrRNA.tsv F.16SrRNA.fa
+$ java -Xmx1g -jar software/rdp_classifier_2.12/dist/classifier.jar classify -b F.16SrRNA.bootstrap -h F.16SrRNA.tsv -o F.16SrRNA.tsv F.16SrRNA.fa
 ```
 
 Explore the generated outputs. The .tsv files have a summarized taxonomical annotation for each read. Do you see differences between the two metagenomic datasets? These can be confusing to look at. We can better summarize this information using Krona charts. <br>
@@ -134,7 +134,7 @@ Explore the generated outputs. The .tsv files have a summarized taxonomical anno
 ### IV. Explore and analyze the annotation of the 16S rRNA gene fragments
 An easier approach to visualize the taxonomical annotations is to generate Krona charts that can be opened using any web browser. To generate these charts, use the following command:
 ```
-$ Software/KronaTools-2.7/bin/./ImportRDP.pl -o {sample}.tax.html -m 50 -c {sample}.16SrRNA.tsv
+$ software/KronaTools-2.7/bin/./ImportRDP.pl -o {sample}.tax.html -m 50 -c {sample}.16SrRNA.tsv
 ```
 Explore the taxonomic composition of the microbial communities from both metagenomic samples by opening the .html files. Which are the main differences between the metagenomic datasets? 
 
