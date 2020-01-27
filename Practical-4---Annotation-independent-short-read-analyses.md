@@ -107,7 +107,7 @@ We are going to extract 16S rRNA gene fragments from Illumina short-read metagen
 - RDP Classifier v2.12
 - Krona Tools<br>
 
-All the software that we are going to be using today is already compiled. We are going to compare the samples "B" and "F".
+**All the software that we are going to be using today is already compiled. We are going to compare the forward reads (i.e., "1") from samples "B" and "F" (so you need to follow the same procedure for both samples).**
 
 ### II. Extracting rRNA fragments from short-read metagenomes.
 
