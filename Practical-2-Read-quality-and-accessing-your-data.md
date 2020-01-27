@@ -7,14 +7,14 @@ For this section, we're going to use the 16S rRNA gene sequences for the samples
 Start by looking at the start of each the FASTQ files. Do you remember the command for it? Since we have a zipped file use zcat and pipe the output to the command.
 
 ```
-$ cd /bioinf/home/your_username/marmic_NGS2012/data/day_1/16S_amplicons/
-$ zcat fastq_files/4419_A_run634_TCAGACGA_S4_L001_R1_001.fastq.gz | {command}
+$ cd /bioinf/home/your_username/marmic_NGS2020/data/day_1/
+$ zcat 4419_A_run634_TCAGACGA_S4_L001_R1_001.fastq.gz | {command}
 ```
 
 How would you count the sequences contained in the FASTQ file?
 
 ```
-$ zcat fastq_files/4419_A_run634_TCAGACGA_S4_L001_R1_001.fastq.gz | {command}
+$ zcat 4419_A_run634_TCAGACGA_S4_L001_R1_001.fastq.gz | {command}
 ```
 
 ### 2.2 Quality checking
