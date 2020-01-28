@@ -12,6 +12,7 @@ If [Nonpareil](https://github.com/lmrodriguezr/nonpareil) is not already availab
 $ conda config --add channels defaults
 $ conda config --add channels conda-forge
 $ conda config --add channels bioconda
+$ conda install nonpareil
 ```
 
 Activate conda and make sure Nonpareil can be executed and investigate the available options. For now, we are going to run Nonpareil as:<br>
