@@ -15,7 +15,7 @@ $ conda config --add channels bioconda
 $ conda install nonpareil
 ```
 
-Activate conda and make sure Nonpareil can be executed and investigate the available options. For now, we are going to run Nonpareil as:<br>
+Activate conda and make sure Nonpareil can be executed and investigate the available options. For now, we are going to run Nonpareil as (use the forward read only):<br>
 
 ```
 $ nonpareil -s sample-name.fa -T kmer -f fasta -b sample-name -t 10
