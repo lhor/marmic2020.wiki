@@ -28,7 +28,7 @@ Have a look at the stats, what are the N50 and L50 values? How many contigs do y
 |---|---|---|---|---|---|
 | A  | | | | | |
 | B  | | | | | |
-| C  |98,971 |1.266 kb | 17603|117,508,609 |130.99 kb |
+| C  |98,971 |1,266 | 17603|117,508,609 |130.99 kb |
 | D  | | | | | |
 | E  | | | | | |
 | F  | | | | | |
