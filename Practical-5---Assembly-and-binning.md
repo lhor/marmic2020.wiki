@@ -106,11 +106,24 @@ Step 4: use `anvi-profile` to profile your `.bam` files. This will require a loo
 
 Step 5: merge your profiles with `anvi-merge`
 
-Step 6: import your maxbin results with `anvi-import-collection`. This requires a bit of thought, since your maxbin results use the old format headers, which won't match the reformatted headers in the anvi'o database. You can use the `sed` command from before to format your maxbin collection file you'll import.  
+Step 6: import your maxbin results with `anvi-import-collection`. This requires a bit of effort, since your maxbin results use only part of the old format headers, which won't match the reformatted headers in the anvi'o database. You can use the `sed` command from before to format your maxbin collection file you'll import.  
 
-To make the `binning_results.txt` file for importing to anvi'o, use this little awk loop over your maxbin bins directory:
+First extract the headers from your `megahit` output:
 
-    for i in *fasta; do awk -v bin=$i '/>/ {print $1"\t" bin }' $i ; done | sed 's/>//'
+    $ grep '>' final.contigs.fa > assembly_headers.txt
+
+Then use this `awk` loop to replace the headers in your bins with the headers in from your assembly:
+
+    $ for i in *fasta; do 
+    $   NAME=$(echo $i | sed 's/.fasta//')
+    $   awk 'FNR==NR{a[$1]=$0;next}{if ($0 in a) print a[$0]; else print $0}' assembly_headers.txt $i > $NAME.new-header.fasta  
+    $ done
+
+Now you have renamed bins, you need to use the `sed` line from before to make them match the format of your anvi'o database. 
+ 
+To make the `binning_results.txt` file for importing to anvi'o, use this little awk loop over your newly renamed maxbin bins directory:
+
+    $ for i in *fasta; do awk -v bin=$i '/>/ {print $1"\t" bin }' $i ; done | sed 's/>//' > binning_results.txt
 
 Step 7: visualise your maxbin results with `anvi-refine`
 
