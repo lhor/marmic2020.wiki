@@ -39,7 +39,8 @@ Have a look at the stats, what are the N50 and L50 values? How many contigs do y
  
 We’ll be using MaxBin to do the binning. MaxBin runs in a single command that includes the mapping step (using bowtie2), and the prediction of marker genes for estimation of completeness (using FragGeneScan).<br>
 
-First we need to set the dependencies for MaxBin - bowtie, fraggenescan, hmmer, and idba:
+First we need to set the dependencies for MaxBin - bowtie, fraggenescan, hmmer, and idba.
+Copy and run the following command:
 
 ```
 $ export PATH=/bioinf/software/fraggenescan/fraggenescan-1.19:/bioinf/software/bowtie2/bowtie2-2.2.4:/bioinf/software/idba/idba-1.1.1/bin:/bioinf/software/hmmer/hmmer-3.1b2/bin:$PATH
