@@ -108,6 +108,10 @@ Step 5: merge your profiles with `anvi-merge`
 
 Step 6: import your maxbin results with `anvi-import-collection`. This requires a bit of thought, since your maxbin results use the old format headers, which won't match the reformatted headers in the anvi'o database. You can use the `sed` command from before to format your maxbin collection file you'll import.  
 
+To make the `binning_results.txt` file for importing to anvi'o, use this little awk loop over your maxbin bins directory:
+
+    for i in *fasta; do awk -v bin=$i '/>/ {print $1"\t" bin }' $i ; done | sed 's/>//'
+
 Step 7: visualise your maxbin results with `anvi-refine`
 
 To do step 7 you need to open chrome (firefox won't work), then go to the web address for your linux-desktop: (change X to your own linux desktop machine)<br>
