@@ -1,6 +1,6 @@
 # Assembly
 
-For the assembly of the metagenomic samples we are going to use megahit. Be sure to also check out other assemblers such as IDBA-ud and learn more about from class' notes.
+For the assembly of the metagenomic samples we are going to use megahit. Be sure to also check out other assemblers such as IDBA-ud and SPAdes.
 
 First, make sure it is available in your machine otherwise you can install it using conda:
 
