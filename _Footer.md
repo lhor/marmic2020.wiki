@@ -1,1 +1,0 @@
-![](http://merenlab.org/tutorials/infant-gut/images/maxbin-collection.png)
