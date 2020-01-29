@@ -123,7 +123,10 @@ Now you have renamed bins, you need to use the `sed` line from before to make th
  
 To make the `binning_results.txt` file for importing to anvi'o, use this little awk loop over your newly renamed maxbin bins directory:
 
-    $ for i in *fasta; do awk -v bin=$i '/>/ {print $1"\t" bin }' $i ; done | sed 's/>//' > binning_results.txt
+    $ for i in *fasta; do
+    $   NAME=$(echo $i | sed 's/.new-header.fasta//;s/\./_/')
+    $   awk -v bin=$NAME '/>/ {print $1"\t" bin }' $i  
+    $ done | sed 's/>//' > binning_results.txt
 
 Step 7: visualise your maxbin results with `anvi-refine`
 
