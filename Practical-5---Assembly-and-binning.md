@@ -128,6 +128,8 @@ To make the `binning_results.txt` file for importing to anvi'o, use this little 
     $   awk -v bin=$NAME '/>/ { print $1 "\t" bin }' $i  
     $ done | sed 's/>//' > binning_results.txt
 
+At the import step, you need to use the `--contigs-mode` flag.
+
 Step 7: visualise your maxbin results with `anvi-refine`
 
 To do step 7 you need to open chrome or firefox, then go to the web address for your linux-desktop: (change X to your own linux desktop machine)<br>
