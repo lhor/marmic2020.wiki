@@ -112,7 +112,7 @@ First extract the headers from your `megahit` output:
 
     $ grep '>' final.contigs.fa > assembly_headers.txt
 
-Then use this `awk` loop to replace the headers in your bins with the headers in from your assembly:
+Then use this `awk` loop to replace the headers in your bins with the headers from your assembly:
 
     $ for i in *fasta; do 
     $   NAME=$(echo $i | sed 's/.fasta//')
@@ -121,16 +121,16 @@ Then use this `awk` loop to replace the headers in your bins with the headers in
 
 Now you have renamed bins, you need to use the `sed` line from before to make them match the format of your anvi'o database. 
  
-To make the `binning_results.txt` file for importing to anvi'o, use this little awk loop over your newly renamed maxbin bins directory:
+To make the `binning_results.txt` file for importing to anvi'o, use this little `awk` loop over your newly renamed maxbin bins directory:
 
-    $ for i in *fasta; do
+    $ for i in *new-header.fasta; do
     $   NAME=$(echo $i | sed 's/.new-header.fasta//;s/\./_/')
-    $   awk -v bin=$NAME '/>/ {print $1"\t" bin }' $i  
+    $   awk -v bin=$NAME '/>/ { print $1 "\t" bin }' $i  
     $ done | sed 's/>//' > binning_results.txt
 
 Step 7: visualise your maxbin results with `anvi-refine`
 
-To do step 7 you need to open chrome (firefox won't work), then go to the web address for your linux-desktop: (change X to your own linux desktop machine)<br>
+To do step 7 you need to open chrome or firefox, then go to the web address for your linux-desktop: (change X to your own linux desktop machine)<br>
 
 ```
 http://linux-desktop-X.mpi-bremen.de:8080
